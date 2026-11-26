@@ -1,0 +1,96 @@
+✔ [2994/3030] Built PDMatchingCharacter
+✔ [3017/3038] Built PDMatchingRotations
+✔ [3021/3038] Built PDMatchingGroup
+⚠ [3022/3038] Built PermanentalDominanceN5RevisionChecked
+warning: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:84:5: unused variable `h0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:84:19: unused variable `h1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:84:33: unused variable `h2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:84:47: unused variable `h3`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:645:0: 'PermanentalDominance.N5.Corr5Data.T_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:646:0: 'PermanentalDominance.N5.Corr5Data.twoT_add_five_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:647:0: 'PermanentalDominance.N5.Corr5Data.cycle5_quad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:648:0: 'PermanentalDominance.N5.Corr5Data.magic_c3_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:649:0: 'PermanentalDominance.N5.Corr5Data.magic_Q_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:650:0: 'PermanentalDominance.N5.Corr5Data.magic_c3_linear_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:651:0: 'PermanentalDominance.N5.Corr5Data.per_sub_one_sub_D_ge_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:652:0: 'PermanentalDominance.N5.Corr5Data.per_sub_one_sub_D_ge_R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:653:0: 'PermanentalDominance.N5.Corr5Data.R1_mono_D_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:654:0: 'PermanentalDominance.N5.Corr5Data.R2_mono_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:655:0: 'PermanentalDominance.N5.Corr5Data.master_bound_interval_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:656:0: 'PermanentalDominance.N5.Corr5Data.master_bound_interval_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:657:0: 'PermanentalDominance.N5.Corr5Data.master_bound_interval_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:658:0: 'PermanentalDominance.N5.Corr5Data.master_bound_interval_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:659:0: 'PermanentalDominance.N5.Corr5Data.master_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:660:0: 'PermanentalDominance.N5.Corr5Data.per_ge_one_add_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:661:0: 'PermanentalDominance.N5.Corr5Data.subdirect_S3_C2_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:662:0: 'PermanentalDominance.N5.Corr5Data.C5_D10_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:663:0: 'PermanentalDominance.N5.Corr5Data.A5_3dim_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:664:0: 'PermanentalDominance.N5.Corr5Data.F20_linear_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:665:0: 'UniversalMatching.matching_lieb_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:666:0: 'UniversalMatching.universal_matching_sum_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:667:0: 'UniversalMatching.six_mul_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:668:0: 'UniversalMatching.dihedral_universal_bound_ge_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:669:0: 'UniversalMatching.quad_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:670:0: 'UniversalMatching.agl_universal_bound_ge_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PermanentalDominanceN5RevisionChecked.lean:671:0: 'UniversalMatching.finite_threshold_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3023/3038] Built PDMatchingTriangle
+✔ [3024/3038] Built PDMatchingFamilies
+✔ [3025/3038] Built PDMatchingWeights
+ℹ [3026/3038] Built PDMatchingMatrix
+info: .\.\.\.\PDMatchingMatrix.lean:198:0: 'PDMatchingMatrix.exists_cycle_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingMatrix.lean:199:0: 'PDMatchingMatrix.exists_dominating_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingMatrix.lean:200:0: 'PDMatchingMatrix.matchingNumber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingMatrix.lean:201:0: 'PDMatchingMatrix.norm_entry_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingMatrix.lean:202:0: 'PDMatchingMatrix.single_permutation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3027/3038] Built PDMatchingThresholds
+ℹ [3028/3038] Built PDMatchingLiebBlocks
+info: .\.\.\.\PDMatchingLiebBlocks.lean:187:0: 'PDMatchingMatrix.principalPermanent_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingLiebBlocks.lean:188:0: 'PDMatchingMatrix.principalPermanent_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingLiebBlocks.lean:189:0: 'PDMatchingMatrix.prod_principalPermanent_le_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingLiebBlocks.lean:190:0: 'PDMatchingMatrix.matching_bound_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingLiebBlocks.lean:191:0: 'PDMatchingMatrix.prod_principalPermanent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingLiebBlocks.lean:192:0: 'PDMatchingMatrix.liebMatchingBound_of_principalSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3029/3038] Built PDMatchingShortCycles
+✔ [3030/3038] Built PDMatchingPointwise
+ℹ [3031/3038] Built PDMatchingNormalization
+info: .\.\.\.\PDMatchingNormalization.lean:150:0: 'PDMatchingMatrix.diagonalScale_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingNormalization.lean:151:0: 'PDMatchingMatrix.permanent_diagonalScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingNormalization.lean:152:0: 'PDMatchingMatrix.principalSplitBound_diagonalScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingNormalization.lean:153:0: 'PDMatchingMatrix.normalizedCharacterSum_diagonalScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingNormalization.lean:154:0: 'PDMatchingMatrix.norm_characterSum_of_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3032/3038] Built PDMatchingDominance
+ℹ [3033/3038] Built PDMatchingHomogeneous
+info: .\.\.\.\PDMatchingHomogeneous.lean:81:0: 'PDMatchingMatrix.monomial_bound_of_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingHomogeneous.lean:82:0: 'PDMatchingMatrix.transposition_equality_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3034/3038] Built PDMatchingOddCycles
+info: .\.\.\.\PDMatchingOddCycles.lean:144:0: 'PDMatchingMatrix.principalPermanent_odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3035/3038] Built PDMatchingF20
+info: .\.\.\.\PDMatchingF20.lean:291:0: 'PDMatchingF20.group_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingF20.lean:292:0: 'PDMatchingF20.standardCoefficient_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingF20.lean:293:0: 'PDMatchingF20.standardMatrixFunction_eq_translations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingF20.lean:294:0: 'PDMatchingF20.standardMatrixFunction_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingF20.lean:296:0: 'PDMatchingF20.standardFDRep_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingF20.lean:297:0: 'PDMatchingF20.standardFDRep_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingF20.lean:298:0: 'PDMatchingF20.standardFDRep_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\PDMatchingF20.lean:300:0: 'PDMatchingF20.standardFDRep_char_norm_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3036/3038] Built PermanentalDominanceExtensions
+ℹ [3037/3038] Built Audit
+info: .\.\.\.\Audit.lean:9:0: Checked 402 kernel theorem declarations across 18 project modules (including generated lemmas). Axioms [propext,
+ Quot.sound,
+ Classical.choice].
+info: .\.\.\.\Audit.lean:48:0: 'UniversalMatching.homogeneous_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:49:0: 'UniversalMatching.dominance_of_block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:50:0: 'UniversalMatching.regular_action_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:51:0: 'UniversalMatching.prime_order_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:52:0: 'UniversalMatching.polygon_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:53:0: 'UniversalMatching.affine_line_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:54:0: 'UniversalMatching.projective_line_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:55:0: 'PDMatchingF20.standardFDRep_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Audit.lean:56:0: 'PDMatchingF20.standardFDRep_char_norm_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.

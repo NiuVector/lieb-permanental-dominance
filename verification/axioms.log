@@ -1,0 +1,12 @@
+Checked 402 kernel theorem declarations across 18 project modules (including generated lemmas). Axioms [propext,
+ Quot.sound,
+ Classical.choice].
+'UniversalMatching.homogeneous_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalMatching.dominance_of_block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalMatching.regular_action_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalMatching.prime_order_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalMatching.polygon_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalMatching.affine_line_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalMatching.projective_line_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDMatchingF20.standardFDRep_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PDMatchingF20.standardFDRep_char_norm_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
