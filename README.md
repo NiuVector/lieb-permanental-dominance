@@ -121,3 +121,15 @@ python enumerate_boundaries.py
 - `Audit.lean` 从内核环境收集项目内定理声明的传递公理依赖。允许的基础公理为 `propext`、`Classical.choice` 和 `Quot.sound`。已知矩阵定理的显式参数可在源码的类型上检查。
 - `enumerate_boundaries.py` 用 Python 标准库枚举实际置换，并按群元素的循环分类独立复算，比较完整的循环分拆频数。构建、公理审计及精确边界数值保存在 `verification/`。
 
+## 最新手稿（2026-11-27）
+
+- [v23 手稿 PDF](manuscripts/lieb_permanental_dominance_n5_v23_full_2trans.pdf) 与 [TeX 源码](manuscripts/lieb_permanental_dominance_n5_v23_full_2trans.tex) 收录全素数幂仿射群及二重传递群的研究进展。正文结论按手稿注明的证明与核验范围理解。
+- [v22 手稿 PDF](manuscripts/lieb_permanental_dominance_n5_22p.pdf)、[中间 PDF 版本](manuscripts/lieb_permanental_dominance_n5_latest.pdf) 及 [较早长稿](manuscripts/lieb_permanental_dominance_n5.pdf) 保留各版本的推导。v22 与较早长稿的 TeX 源码位于同一目录。
+- [AGL(1,7) 区间核验源程序](verification/verify_agl7_rigorous.cpp) 对应手稿的有限阶核验。仓库 Lean 的形式化范围见上文。
+
+复跑 AGL(1,7) 验证程序时，共认证 283,158 个子区间，未决区间为 0。复跑命令如下。
+
+```sh
+g++ -std=c++17 -O2 -frounding-math -ffp-contract=off -fno-builtin-pow verification/verify_agl7_rigorous.cpp -o /tmp/verify-agl7
+/tmp/verify-agl7
+```

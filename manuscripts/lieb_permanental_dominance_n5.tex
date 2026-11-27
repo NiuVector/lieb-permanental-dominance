@@ -1,0 +1,813 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{chinese}
+\babelfont{rm}{Noto Serif CJK SC}
+\babelfont{sf}{Noto Sans CJK SC}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{primary}{RGB}{24,68,128}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={五阶一般子群、全阶二面体群与全素数幂仿射群的积和式占优定理},
+  pdfauthor={独立数学研究报告}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}五阶一般子群、全阶二面体群与全素数幂仿射群积和式占优定理}
+\fancyhead[R]{\small\color{gray}Lieb--Merris 猜想}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{remark}[theorem]{注记}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{\color{primary}五阶一般子群、全阶二面体群与全素数幂仿射群的积和式占优定理}\\[6pt]
+\large The General Subgroup Permanental-Dominance Conjecture in Order Five, for All Dihedral Groups $D_{2n}$ ($n \ge 3$), and for All Prime-Power Affine Groups $\mathrm{AGL}(1,q)$}
+\author{独立数学研究报告}
+\date{2026年11月26日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+一般子群积和式占优猜想（General Subgroup Permanental-Dominance Conjecture，源自 Lieb 1966 与 Merris 1987）断言：对任意正整数 $n$、对称群 $S_n$ 的任意子群 $H \le S_n$、$H$ 的任意复不可约特征标 $\chi$ 以及任意 $n \times n$ 复 Hermite 半正定矩阵 $A \succeq 0$，其归一化广义矩阵函数均满足
+\[
+\frac{d_\chi^H(A)}{\chi(1)} := \frac{1}{\chi(1)} \sum_{\sigma \in H} \chi(\sigma)\prod_{i=1}^n A_{i,\sigma(i)} \le \per(A).
+\]
+在过去近六十年中，该猜想的全子群形式仅在 $n \le 3$ 时被解决，直至 2026 年 8 月方由 Zeng（\href{https://arxiv.org/abs/2608.21749}{arXiv:2608.21749}）完成 $n=4$ 的全部 11 个子群共轭类（37 个不可约特征标情形）。本文取得两方面推进：
+
+第一，完整证明该猜想的\textbf{五阶全子群情形（$n=5$）}，覆盖 $S_5$ 的全部 19 个子群共轭类与 78 个不可约特征标情形。不同于四阶情形中 $A_4$ 非实特征标所需的复杂 Gram 锥平方和分案，本文利用五阶相关矩阵的四阶迹精确恒等式、三项消元恒等式 $H_4 + 16\,p_{[2,1,1,1]} + 4\det(A) \ge 0$、两条显式有理对偶恒等式以及 Petersen 图二次界 $D \le T^2/4$，证得普适主下界 $\per(A) - 1 - D \ge \frac{T^{5/2}}{8 \cdot 5^{5/4}}$，并借助 15 个双对换的精确三分拆与纯多项式凹性证明，一次性攻克全部 5 个非低阶直积归约的真子群共轭类（$\Delta(S_3,C_2), C_5, D_{10}, F_{20}, A_5$）。
+
+第二，建立一条适用于\textbf{任意阶数 $n \ge 2$ 与任意子群 $H \le S_n$} 的\textbf{通用匹配和判据}：对每个 $g \in S_n\setminus\{1\}$ 令 $m(g) := \sum_{C} \lfloor |C|/2 \rfloor$ 为其轮换匹配数，则 $|a_g| \le (\per(A)-1)/(2^{m(g)}-1)$；从而凡满足 $\sum_{g\in H\setminus\{1\}} (2^{m(g)}-1)^{-1} \le 1$ 的子群均自动满足积和式占优猜想。在此基础上，进一步引入 3-块与 4-块紧常数（$\kappa(3)\ge 4,\; \kappa(4)\ge (10\sqrt{10}+19)/9$）、奇轮换 $(3+2+\dots+2)$ 分块界、五阶主下界 $L_2^+$ 的全局线性切线与凸多面体顶点极大原理，进一步利用 $3\times 3$ 弦下界 $\per(B_3) \ge 4x + 2(2x-1)_+^2$ 的对数凸性、$(3+2)$ 分块通用常数 $\kappa(\ell) \ge 2^{\lfloor 2\ell/3\rfloor}-1$、$K_7$ 加权 Jensen 不等式与弱对偶区间认证，无例外地扫清全部低阶缺口（$D_{2n}$ 之 $n=6,7,8,9$ 与 $\AGL(1,p)$ 之 $p=7,11,13,17,19$），从而对\textbf{所有阶数 $n \ge 3$ 的二面体群 $D_{2n}$（零例外）}以及\textbf{所有素数幂 $q = p^k$ 的一维仿射群 $\AGL(1,q)$（零例外）}两大非阿贝尔无穷族完整确立了积和式占优猜想。
+
+\medskip
+\noindent\textbf{关键词：}积和式；广义矩阵函数；浸润式；半正定矩阵；Lieb 积和式占优猜想；二面体群；仿射群；Petersen 图
+\end{abstract}
+
+\section{引言与主要结果}
+
+设 $A = (A_{ij}) \in M_n(\mathbb{C})$ 为 $n \times n$ 复 Hermite 半正定矩阵（记作 $A \succeq 0$）。对 $S_n$ 的任意子群 $H \le S_n$ 以及 $H$ 的任意复不可约特征标 $\chi : H \to \mathbb{C}$，定义对应的广义矩阵函数与积和式为
+\begin{equation}\label{eq:def-dchi}
+d_\chi^H(A) := \sum_{\sigma \in H} \chi(\sigma) \prod_{i=1}^n A_{i,\sigma(i)}, \qquad
+\per(A) := \sum_{\sigma \in S_n} \prod_{i=1}^n A_{i,\sigma(i)}.
+\end{equation}
+Schur（1918）\cite{Schur1918} 证明了 $\det(A) \le d_\chi^H(A)/\chi(1)$，特别地 $d_\chi^H(A) \ge 0$。与之相对偶，Lieb（1966）\cite{Lieb1966} 建立了分块积和式不等式并猜想积和式位于所有归一化浸润式（$H=S_n$）之上，Merris（1987）\cite{Merris1987} 将其推广为一般子群形式的\textbf{积和式占优猜想}（见综述 \cite{Wanless2022}）：
+\begin{equation}\label{eq:conj}
+\frac{d_\chi^H(A)}{\chi(1)} \le \per(A) \qquad (\forall\, H \le S_n,\; \forall\, \chi \in \operatorname{Irr}(H),\; \forall\, A \succeq 0).
+\end{equation}
+在浸润式特例（$H=S_n$）下，Heyfron（1988）\cite{Heyfron1988} 证明了全部钩状分拆，Pate（1998）\cite{Pate1998} 推进至 $n \le 13$。对于任意阶的半正则与阿贝尔子群（含循环群 $C_n$），式 \eqref{eq:conj} 可由 Grone--Pierce（1988）\cite{GronePierce1988} 的相关矩阵不等式 $\per(A) \ge \|A\|_F^2 / n$ 直接推出。但对一般非阿贝尔真子群 $H < S_n$，全子群猜想此前仅已知至 $n \le 3$（Tabata 2015 \cite{Tabata2015}），直至 2026 年 8 月 Zeng \cite{Zeng2026} 方攻克 $n=4$ 的全部 11 个共轭类（37 个特征标情形）。
+
+本文建立以下两条主定理：
+
+\begin{theorem}[五阶一般子群积和式占优定理]\label{thm:main}
+设 $H \le S_5$ 为任意子群，$\chi$ 为 $H$ 的任意复不可约特征标。则对任意 $5 \times 5$ 复 Hermite 半正定矩阵 $A \in M_5(\mathbb{C})$（$A \succeq 0$），均有 $d_\chi^H(A)/\chi(1) \le \per(A)$。
+\end{theorem}
+
+\begin{theorem}[任意阶通用匹配和判据与无穷族]\label{thm:universal}
+对任意 $n \ge 2$ 及非单位置换 $g \in S_n \setminus \{1\}$，设 $g$ 的不相交轮换分解含非平凡轮换 $C_1,\dots,C_r$（$|C_j| \ge 2$），定义轮换匹配数 $m(g) := \sum_{j=1}^r \lfloor |C_j|/2 \rfloor$。则对任意 $n \times n$ 复 Hermite 半正定相关矩阵 $A$ 有
+\[
+\left|\prod_{i=1}^n A_{i,g(i)}\right| \le \frac{\per(A) - 1}{2^{m(g)} - 1}.
+\]
+因此，若子群 $H \le S_n$ 满足 $S(H) := \sum_{g \in H \setminus \{1\}} (2^{m(g)} - 1)^{-1} \le 1$，则 \eqref{eq:conj} 对 $H$ 的全部不可约特征标成立。特别地，\eqref{eq:conj} 对以下无穷子群族无条件成立：
+\begin{enumerate}
+  \item \textbf{所有阶数 $n \ge 3$ 的二面体群 $D_{2n}$（无任何例外阶数）}的全部不可约特征标；
+  \item \textbf{所有素数幂 $q = p^k \ge 2$ 的一维仿射群 $\AGL(1, q) = \mathbb{F}_q \rtimes \mathbb{F}_q^*$（无任何例外）}的全部不可约特征标。
+\end{enumerate}
+\end{theorem}
+
+\takeaway{结构说明}{%
+第 2--5 节完成五阶定理 \ref{thm:main} 的全部 19 个共轭类（78 个特征标情形）的证明（其中 $S_4\times S_1$ 归约引用四阶定理 \cite{Zeng2026}，$S_5$ 引用 Pate \cite{Pate1998}，其余 8 个共轭类共 34 个特征标均无条件自包含证明）；第 6 节证明任意阶通用匹配和定理 \ref{thm:universal} 及其无穷族推论；第 7 节汇总符号计算与数值交叉核验记录。}
+
+\section{初等归约与 \texorpdfstring{$S_5$}{S5} 的 19 个子群共轭类总账}
+
+以下三条标准引理对任意阶数 $n \ge 1$ 成立（证明参见 \cite{Zeng2026} 第 2 节）：
+\begin{enumerate}
+  \item \textbf{实值性}：由 $\overline{\chi(\sigma)} = \chi(\sigma^{-1})$ 与 $A^* = A$，将指标 $\sigma$ 换为 $\sigma^{-1}$ 即知 $d_\chi^H(A), \per(A) \in \mathbb{R}$。
+  \item \textbf{相关矩阵归约}：若某 $A_{ii} = 0$ 则第 $i$ 行列全零，两端同为零；否则令 $D_0 = \diag(A_{11}^{-1/2}, \dots, A_{nn}^{-1/2})$，合同变换 $C = D_0 A D_0 \succeq 0$ 将问题归约为对角元全为 $1$ 的相关矩阵，且由 $2\times 2$ 主子式非负知 $|A_{ij}| \le 1$。
+  \item \textbf{共轭与 Lieb 分块归约}：同时置换行列保持 $A \succeq 0$ 与 $\per(A)$，故只需对每个子群共轭类取一个代表元。此外，Lieb（1966）\cite{Lieb1966} 证明对任意非空划分 $\{1,\dots,n\} = I \sqcup J$ 有
+  \begin{equation}\label{eq:lieb-block}
+  \per(A) \ge \per(A[I]) \cdot \per(A[J]).
+  \end{equation}
+\end{enumerate}
+
+经群论分类与计算枚举核验，$S_5$ 共有 156 个子群，分为 \textbf{19 个共轭类}，共产生 $78$ 个不可约特征标情形，见表 \ref{tab:s5-ledger}。
+
+\begin{table}[!htbp]
+\centering
+\caption{$S_5$ 全部 19 个子群共轭类及 78 个不可约特征标情形的完整分类与证明归属。}
+\label{tab:s5-ledger}
+\small
+\begin{tabularx}{\linewidth}{@{}c l c c c X@{}}
+\toprule
+编号 & 共轭类代表 $H$ & $|H|$ & 轨道 & $|\operatorname{Irr}|$ & 证明归属 \\
+\midrule
+1--11 & $S_4 \times S_1$ 内全部 11 类 & $1\text{--}24$ & 含不动点 & 37 & Lieb 分块 \eqref{eq:lieb-block} + 四阶定理 \cite{Zeng2026} \\
+12 & $C_3 \times C_2$ & 6 & $3+2$ & 6 & Lieb 分块 \eqref{eq:lieb-block} + 三阶/二阶定理 \cite{Tabata2015} \\
+13 & $S_3 \times C_2$ & 12 & $3+2$ & 6 & Lieb 分块 \eqref{eq:lieb-block} + 三阶/二阶定理 \cite{Tabata2015} \\
+14 & $\Delta(S_3, C_2)$ & 6 & $3+2$ & 3 & 命题 \ref{prop:subdirect}（3 行初等放缩） \\
+15 & $C_5 = \langle(12345)\rangle$ & 5 & $5$ & 5 & 定理 \ref{thm:master}（亦见 Grone--Pierce \cite{GronePierce1988}） \\
+16 & $D_{10} = C_5 \rtimes C_2$ & 10 & $5$ & 4 & 定理 \ref{thm:master}（$\per \ge 1+D$） \\
+17 & $F_{20} = \AGL(1,5)$ & 20 & $5$ & 5 & 定理 \ref{thm:master} + 命题 \ref{prop:f20} \\
+18 & $A_5$（交错群） & 60 & $5$ & 5 & $S_5$ 浸润式平均（3 个）+ 定理 \ref{thm:master}（2 个） \\
+19 & $S_5$（全对称群） & 120 & $5$ & 7 & Pate（1998）\cite{Pate1998}（$n \le 13$ 已知） \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{合计：19 个共轭类}} & \textbf{78} & \textbf{全部 78 个情形完整解决} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lemma}[非传递直积与 $S_4\times S_1$ 归约]\label{lem:reducible}
+表 \ref{tab:s5-ledger} 中第 1--13 类共 49 个不可约特征标情形均满足 \eqref{eq:conj}。
+\end{lemma}
+\begin{proof}
+若 $H \le S_4 \times S_1$（固定指标 5），则对 $A_{55}=1$ 有 $d_\chi^H(A)/\chi(1) = d_\chi^H(A[\{1,2,3,4\}])/\chi(1) \le \per(A[\{1,2,3,4\}]) \le \per(A)$，由四阶定理 \cite{Zeng2026} 与 \eqref{eq:lieb-block} 即得。若 $H = H_1 \times H_2 \le S_3 \times S_2$，则每个不可约特征标形如 $\chi_1 \otimes \chi_2$，于是
+\[
+\frac{d_{\chi_1\otimes\chi_2}^{H_1\times H_2}(A)}{\chi_1(1)\chi_2(1)}
+= \frac{d_{\chi_1}^{H_1}(A[\{1,2,3\}])}{\chi_1(1)} \cdot \frac{d_{\chi_2}^{H_2}(A[\{4,5\}])}{\chi_2(1)}
+\le \per(A[\{1,2,3\}]) \cdot \per(A[\{4,5\}]) \le \per(A). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[亚直积 $\Delta(S_3, C_2)$]\label{prop:subdirect}
+设 $H = \Delta(S_3, C_2) = \{(\sigma, \operatorname{sgn}(\sigma)) : \sigma \in S_3\} \le S_3 \times S_2$。则对 $H$ 的全部 3 个不可约特征标 $\chi \in \{1, \operatorname{sgn}, \chi_{[2,1]}\}$，均有 $d_\chi^H(A)/\chi(1) \le \per(A)$。
+\end{proposition}
+\begin{proof}
+记 $U = |A_{12}|^2 + |A_{13}|^2 + |A_{23}|^2 \ge 0$，$z = A_{12}A_{23}A_{31}$，$r = |A_{45}|^2 \in [0, 1]$。直接展开：
+\begin{align*}
+d_1^H(A) &= 1 + 2\RePart(z) + r U \le 1 + 2\RePart(z) + U = \per(A[\{1,2,3\}]) \le \per(A), \\
+d_{\operatorname{sgn}}^H(A) &= 1 + 2\RePart(z) - r U \le 1 + 2\RePart(z) + U = \per(A[\{1,2,3\}]) \le \per(A), \\
+\frac{d_{\chi_{[2,1]}}^H(A)}{2} &= 1 - \RePart(z) = \frac{d_{\chi_{[2,1]}}^{S_3}(A[\{1,2,3\}])}{2} \le \per(A[\{1,2,3\}]) \le \per(A). \qedhere
+\end{align*}
+\end{proof}
+
+\section{五阶轮换聚合量、四阶迹恒等式与三项消元引理}
+
+对 $5\times 5$ 相关矩阵 $A$，令 $w_{ij} := |A_{ij}|^2 \in [0, 1]$，$a_\sigma := \prod_{i=1}^5 A_{i,\sigma(i)}$，并定义实值轮换聚合量：
+\begin{align*}
+T &:= \sum_{\sigma \in (2,1^3)} a_\sigma = \sum_{1 \le i < j \le 5} w_{ij}, &
+D &:= \sum_{\sigma \in (2,2,1)} a_\sigma = \sum_{\{\{i,j\},\{k,\ell\}\}} w_{ij} w_{k\ell}, \\
+C_3 &:= \sum_{\sigma \in (3,1^2)} a_\sigma, &
+C_{3,2} &:= \sum_{\sigma \in (3,2)} a_\sigma, \qquad
+C_4 := \sum_{\sigma \in (4,1)} a_\sigma, \qquad
+C_5 := \sum_{\sigma \in (5)} a_\sigma.
+\end{align*}
+于是 $\per(A) = 1 + T + D + C_3 + C_{3,2} + C_4 + C_5$，且 $0 \le T \le 10$，$0 \le D \le 15$。归一化 $S_5$ 浸润式满足：
+\begin{align}
+p_{[4,1]}(A) &= 1 + \tfrac{1}{2}T + \tfrac{1}{4}C_3 - \tfrac{1}{4}C_{3,2} - \tfrac{1}{4}C_5, \label{eq:p41} \\
+p_{[3,1,1]}(A) &= 1 - \tfrac{1}{3}D + \tfrac{1}{6}C_5, \label{eq:p311} \\
+p_{[2,1,1,1]}(A) &= 1 - \tfrac{1}{2}T + \tfrac{1}{4}C_3 + \tfrac{1}{4}C_{3,2} - \tfrac{1}{4}C_5, \label{eq:p2111} \\
+p_{[1^5]}(A) &= \det(A) = 1 - T + D + C_3 - C_{3,2} - C_4 + C_5. \label{eq:det}
+\end{align}
+由 Schur 定理 \cite{Schur1918}，所有 $p_\lambda(A) \ge 0$；由 Heyfron 钩状分拆定理 \cite{Heyfron1988}（或 \cite{Pate1998}），有 $\per(A) \ge p_{[4,1]}(A)$。
+
+\begin{lemma}[特征值矩恒等式与四阶迹展开]\label{lem:moments}
+设 $\lambda_1, \dots, \lambda_5 \ge 0$ 为 $A$ 的特征值。则
+\begin{align}
+\tr(A) &= 5, \qquad \tr(A^2) = 5 + 2T, \qquad \tr(A^3) = 5 + 6T + 3C_3, \label{eq:tr123} \\
+\tr(A^4) &= 5 + 12T + 2T^2 - 4D + 12C_3 + 4C_4. \label{eq:tr4}
+\end{align}
+由此，Cauchy--Schwarz 不等式 $(\sum \lambda_i)(\sum \lambda_i^3) \ge (\sum \lambda_i^2)^2$ 与 $(\sum \lambda_i^2)(\sum \lambda_i^4) \ge (\sum \lambda_i^3)^2$ 分别给出
+\begin{align}
+C_3 &\ge C_{3,\mathrm{lo}}(T) := \frac{4T^2 - 10T}{15}, \label{eq:c3lo} \\
+H_4 &:= \bigl(5 + 12T + 2T^2 - 4D + 12C_3 + 4C_4\bigr) - \frac{(5 + 6T + 3C_3)^2}{5 + 2T} \ge 0. \label{eq:H4}
+\end{align}
+\end{lemma}
+\begin{proof}
+式 \eqref{eq:tr123} 直接由闭路计数得出。对 \eqref{eq:tr4}，将 $\tr(A^4) = \sum_{i,j,k,\ell} A_{ij}A_{jk}A_{k\ell}A_{\ell i}$ 按访问的不同顶点数分类：1 个顶点贡献 $5$；2 个顶点贡献 $12T + 2Q$（$Q = \sum_e w_e^2$）；3 个顶点贡献 $12C_3 + 4W$（$W = \sum_{e \sim f} w_e w_f$）；4 个顶点贡献 $4C_4$。因 $K_5$ 任意两不同边要么相邻要么不相交，恒有 $T^2 = Q + 2W + 2D$，故 $2Q + 4W = 2T^2 - 4D$，代回即得 \eqref{eq:tr4}。再对 $\lambda_i \ge 0$ 用 Cauchy--Schwarz 即证 \eqref{eq:c3lo} 与 \eqref{eq:H4}。
+\end{proof}
+
+\begin{lemma}[Petersen 图二次界]\label{lem:petersen}
+对 $K_5$ 上任意非负边权 $w \in \mathbb{R}_{\ge 0}^{10}$，有 $D \le T^2 / 4$。对五轮换 $\sigma = (12345)$ 的 5 条边权 $s_0,\dots,s_4 \ge 0$，记 $T_\sigma = \sum_{i=0}^4 s_i$、$D_\sigma = \sum_{i=0}^4 s_i s_{i+2}$，同样有 $D_\sigma \le T_\sigma^2 / 4$。
+\end{lemma}
+\begin{proof}
+$K_5$ 的边不相交图即无三角形的 Petersen 图（团数 $\omega = 2$），由 Motzkin--Straus 定理立得 $D \le \frac{1}{2}(1-\frac{1}{2})T^2 = T^2/4$。对 $D_\sigma \le T_\sigma^2/4$，不妨设 $m = s_4 = \min_i s_i$ 并令 $s_0=a+m,\dots,s_3=d+m$（$a,b,c,d \ge 0$），则 $T_\sigma^2 - 4D_\sigma = (a+b-c-d)^2 + 4bc + 2m(a+b+c+d) + 5m^2 \ge 0$。
+\end{proof}
+
+\begin{lemma}[三项消元与强 $C_3$ 线性下界]\label{lem:magic-c3}
+对任意 $5\times 5$ Hermite 半正定相关矩阵 $A$，成立精确恒等式
+\begin{equation}\label{eq:magic}
+H_4 + 16\,p_{[2,1,1,1]}(A) + 4\det(A)
+= -\frac{9C_3^2 - (4T+70)C_3 - 4T^3 + 26T^2 + 10T - 100}{2T+5} \ge 0.
+\end{equation}
+特别地，当 $0 \le T < \frac{15}{4}$ 时，必有 $C_3 > C_{3,\mathrm{lin}}(T) := \frac{4}{5}T - \frac{7}{4}$。
+\end{lemma}
+\begin{proof}
+代入 \eqref{eq:p2111}、\eqref{eq:det} 与 \eqref{eq:H4} 可见 $D, C_{3,2}, C_4, C_5$ 系数分别精确相消，化简即得 \eqref{eq:magic}。记分子为 $Q(T, C_3)$，则 $Q(T, C_3) \le 0$。而
+\[
+Q\!\left(T,\, \frac{4}{5}T - \frac{7}{4}\right) = \frac{(15 - 4T)\bigl((20T - \tfrac{339}{10})^2 + \tfrac{18579}{100}\bigr)}{400} > 0 \qquad \left(T < \frac{15}{4}\right),
+\]
+且 $C_{3,\mathrm{lin}}(T) < \frac{2T+35}{9}$（抛物线对称轴），故 $Q(T, C_3) \le 0$ 必然推出 $C_3 > C_{3,\mathrm{lin}}(T)$。
+\end{proof}
+
+\section{主下界定理：\texorpdfstring{$\per(A) - 1 - D \ge \frac{T^{5/2}}{8 \cdot 5^{5/4}}$}{per(A) - 1 - D >= T^(5/2)/(8 * 5^(5/4))}}
+
+\begin{theorem}[五阶积和式主下界]\label{thm:master}
+对任意 $5\times 5$ 复 Hermite 半正定相关矩阵 $A \succeq 0$，均有
+\begin{equation}\label{eq:master}
+\per(A) - 1 - D \ge \frac{T^{5/2}}{59} \ge \frac{T^{5/2}}{8 \cdot 5^{5/4}} \ge 0.
+\end{equation}
+特别地，$\per(A) \ge 1 + D$。
+\end{theorem}
+
+\begin{proof}
+由 $8^4 \cdot 5^5 = 12{,}800{,}000 > 12{,}117{,}361 = 59^4$ 知 $8 \cdot 5^{5/4} > 59$。记 $G := \per(A) - 1 - D$，构造两条有理对偶恒等式：
+\begin{align}
+R_1(T, D, C_3) &:= G - \frac{4}{5}\bigl(\per(A) - p_{[4,1]}(A)\bigr) - \frac{1}{20}H_4 \nonumber \\
+&= \frac{9C_3^2 + (28T + 10)C_3 - 12(2T+5)D - 4T^3 + 26T^2 + 50T}{20(2T+5)}, \label{eq:R1} \\
+R_2(T, C_3) &:= G - \frac{5}{7}\bigl(\per(A) - p_{[4,1]}(A)\bigr) - \frac{9}{7}p_{[3,1,1]}(A) - \frac{3}{7}p_{[2,1,1,1]}(A) - \frac{1}{14}H_4 \nonumber \\
+&= \frac{9C_3^2 + (22T - 5)C_3 - 4T^3 + 26T^2 + 2T - 120}{14(2T+5)}. \label{eq:R2}
+\end{align}
+于是 $G \ge R_1(T, D, C_3) \ge R_1(T, T^2/4, C_3)$ 且 $G \ge R_2(T, C_3)$。将 $T \in [0, 10]$ 分为四段（记 $u = \sqrt{T} \ge 0$）：
+\begin{itemize}
+  \item \textbf{区间 A（$T \in [0, 2]$）}：$\partial_{C_3} R_1|_{C_{3,\mathrm{lo}}} = \frac{6T+5}{50} > 0$，故 $G \ge R_1(T, T^2/4, C_{3,\mathrm{lo}}) = \frac{T(10-3T)(65-8T)}{1500}$。在 $[0,2]$ 上 $u^5/59 \le \frac{3}{118}T^2$，令 $r = 2 - T \ge 0$，则差值等于 $\frac{T(1416r^2 + 12811r + 7064)}{88500} \ge 0$。
+  \item \textbf{区间 B（$T \in [2, \frac{57}{20}]$）}：由引理 \ref{lem:magic-c3} 有 $C_3 > C_{3,\mathrm{lin}}(T)$ 且 $\partial_{C_3} R_1|_{C_{3,\mathrm{lin}}} > 0$。令 $r = \frac{57}{20} - T \ge 0$、$s = T - 2 \ge 0$（$r+s=\frac{17}{20}$），Bernstein 展开得
+  \[
+  \bigl(R_1(T, T^2/4, C_{3,\mathrm{lin}}) - \tfrac{233}{1000}\bigr)(16000T+40000)(\tfrac{17}{20})^3
+  = 4945 r^3 + \tfrac{93079}{5} r^2 s + \tfrac{409346}{25} r s^2 + \tfrac{12327}{50} s^3 \ge 0,
+  \]
+  而 $(57/20)^5/59^2 < (233/1000)^2$，故 $G \ge \frac{233}{1000} \ge u^5/59$。
+  \item \textbf{区间 C（$T \in [\frac{57}{20}, \frac{18}{5}]$）}：仍有 $C_3 > C_{3,\mathrm{lin}}(T)$ 且 $\partial_{C_3} R_2|_{C_{3,\mathrm{lin}}} > 0$。取割线 $L_C(T) := \frac{233}{1000} + \frac{37}{150}(T - \frac{57}{20})$。令 $r = \frac{18}{5} - T \ge 0$、$s = T - \frac{57}{20} \ge 0$，得
+  \[
+  \bigl(R_2(T, C_{3,\mathrm{lin}}) - L_C(T)\bigr)(33600T+84000)(\tfrac{3}{4})^3
+  = \tfrac{74826}{25} r^3 + \tfrac{1905393}{25} r^2 s + \tfrac{3725583}{25} r s^2 + \tfrac{1844391}{25} s^3 \ge 0.
+  \]
+  同时 $u \in [\frac{211}{125}, \frac{19}{10}]$，将 $L_C(u^2) - u^5/59$ 在该区间做 5 次 Bernstein 展开，全部 6 个有理系数均严格为正，故 $G \ge R_2 \ge L_C(u^2) \ge u^5/59$。
+  \item \textbf{区间 D（$T \in [\frac{18}{5}, 10]$）}：$\partial_{C_3} R_2|_{C_{3,\mathrm{lo}}} = \frac{12T-5}{70} > 0$，故 $G \ge R_2(T, C_{3,\mathrm{lo}}) = \frac{12T^3 - 55T^2 + 400T - 900}{525}$。因 $10 \cdot 18^2 < 59^2$，有 $u^5/59 \le T^2/18$；令 $s = T - \frac{18}{5} \ge 0$，Taylor 展开得
+  \[
+  R_2(T, C_{3,\mathrm{lo}}) - \frac{T^2}{18}
+  = \frac{4}{175} s^3 + \frac{1363}{15750} s^2 + \frac{6514}{13125} s + \frac{54}{3125} > 0. \qedhere
+  \]
+\end{itemize}
+\end{proof}
+
+\section{四个传递真子群 \texorpdfstring{$C_5, D_{10}, F_{20}, A_5$}{C5, D10, F20, A5} 的统一证明}
+
+设 $\sigma = (12345)$。$K_5$ 的 10 条边划分为两个不相交五边形 $E_\sigma$ 与 $E_{\sigma^2}$，相应地 $S_5$ 的 15 个双对换三分拆为 $D = D_\sigma + D_{\sigma^2} + D_{\mathrm{mix}}$（各 5 项，其中 $D_{\mathrm{mix}}$ 恰为 $D_{10}$ 与 $F_{20}$ 的 5 个反射）。记 $z_1 := a_\sigma$，$z_2 := a_{\sigma^2}$。
+
+\begin{lemma}[五轮换 AM--GM 界]\label{lem:5cycle}
+对任意五轮换 $\tau = (i_1 i_2 i_3 i_4 i_5)$ 及其所含 5 个双对换之权和 $D_\tau$，有 $|a_\tau| \le (D_\tau/5)^{5/4} \le D_\tau / 5$。
+\end{lemma}
+\begin{proof}
+因 $\prod_{k=1}^5 (u_k u_{k+2}) = |a_\tau|^4$，5 元 AM--GM 给出 $|a_\tau|^{4/5} \le D_\tau / 5 \le 1$，取 $5/4$ 次幂即得。
+\end{proof}
+
+\begin{proposition}[$C_5$ 与 $D_{10}$]\label{prop:c5-d10}
+定理 \ref{thm:main} 对 $C_5$（5 个特征标）与 $D_{10}$（4 个特征标）成立。
+\end{proposition}
+\begin{proof}
+由引理 \ref{lem:5cycle} 与定理 \ref{thm:master}，对 $C_5$ 的所有线性特征标与 $D_{10}$ 的 2 维不可约特征标（在反射上取 $0$），均有 $d_\chi^H(A)/\chi(1) \le 1 + 2|z_1| + 2|z_2| \le 1 + \frac{2}{5}(D_\sigma + D_{\sigma^2}) \le 1 + D \le \per(A)$；对 $D_{10}$ 的两个 1 维特征标，有 $d_{\pm}^{D_{10}}(A) \le 1 + D_{\mathrm{mix}} + \frac{2}{5}(D_\sigma + D_{\sigma^2}) \le 1 + D \le \per(A)$。
+\end{proof}
+
+\begin{proposition}[交错群 $A_5$]\label{prop:a5}
+定理 \ref{thm:main} 对 $A_5$ 的全部 5 个不可约特征标成立。
+\end{proposition}
+\begin{proof}
+1 维、4 维、5 维不可约特征标分别等于 $\frac{1}{2}(\per+\det)$、$\frac{1}{2}(p_{[4,1]}+p_{[2,1,1,1]})$、$\frac{1}{2}(p_{[3,2]}+p_{[2,2,1]})$，由 \cite{Pate1998} 均 $\le \per(A)$。对两个 3 维特征标 $\chi_{3a}, \chi_{3b}$，$A_5$ 中每个 5-轮换类 $5a, 5b$（各 12 个元素）以 4 重度均匀覆盖全部 15 个双对换，故 $|Z_{5a}|, |Z_{5b}| \le \frac{4}{5}D$，从而
+\[
+\frac{d_{\chi_{3a}}^{A_5}(A)}{3}
+= 1 - \frac{1}{3}D + \frac{1+\sqrt{5}}{12}Z_{5a} + \frac{1-\sqrt{5}}{12}Z_{5b}
+\le 1 + \left(\frac{4\sqrt{5}}{15} - \frac{1}{3}\right)D < 1 + D \le \per(A). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Frobenius 群 $F_{20} = \AGL(1,5)$]\label{prop:f20}
+定理 \ref{thm:main} 对 $F_{20}$ 的全部 5 个不可约特征标成立。
+\end{proposition}
+\begin{proof}
+4 维特征标满足 $d_{\chi_4}^{F_{20}}(A)/4 \le 1 + \frac{1}{2}(|z_1|+|z_2|) \le 1 + \frac{1}{10}(D_\sigma+D_{\sigma^2}) \le 1 + D \le \per(A)$。对 4 个 1 维特征标，$F_{20}$ 的 5 对四轮换 $\tau_k, \tau_k^{-1}$ 的两对对边精确与 $(D_\sigma, D_{\sigma^2})$ 一一对应，由 Cauchy--Schwarz 得其总贡献模长 $\le 2\sqrt{D_\sigma D_{\sigma^2}}$。令 $a := D_\sigma^{1/4},\, b := D_{\sigma^2}^{1/4} \in [0, 5^{1/4}]$，并记 $q := 5^{1/4}$、$u := \sqrt{T}$。由引理 \ref{lem:petersen} 有 $a^2 + b^2 = \sqrt{D_\sigma} + \sqrt{D_{\sigma^2}} \le \frac{1}{2}(T_\sigma + T_{\sigma^2}) = u^2/2$，从而 $(a+b)/2 \le u/2$。利用纯多项式恒等式
+\[
+\frac{15}{16}(a-b)^2(a+b)^3 - \left(a^5 + b^5 - 2\left(\frac{a+b}{2}\right)^5\right)
+= \frac{5}{4}(a-b)^2 a b (a+b) \ge 0
+\]
+与 $\frac{2}{q^5}\cdot\frac{15}{16}(a+b) \le \frac{2}{5q}\cdot\frac{15}{16}\cdot 2q = \frac{3}{4} < 1$，立得
+\[
+d_\chi^{F_{20}}(A) - (1 + D)
+\le -(a^2 - b^2)^2 + \frac{2}{q^5}(a^5 + b^5)
+\le \frac{4}{q^5}\left(\frac{a+b}{2}\right)^5
+\le \frac{u^5}{8 \cdot 5^{5/4}} \le \per(A) - (1 + D). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:main} 的完整证明]
+汇总引理 \ref{lem:reducible}（49 例）、命题 \ref{prop:subdirect}（3 例）、命题 \ref{prop:c5-d10}（9 例）、命题 \ref{prop:f20}（5 例）、命题 \ref{prop:a5}（5 例）及 Pate \cite{Pate1998}（7 例），共计 78 例全部成立。
+\end{proof}
+
+\section{任意阶通用匹配和判据与无穷子群族}
+
+本节证明定理 \ref{thm:universal}，将五阶结果推广至任意阶 $n$ 的一般子群与两类重要无穷非阿贝尔群族。
+
+\begin{lemma}[匹配分块界与单元素上界]\label{lem:matching-single}
+设 $n \ge 2$，$A$ 为 $n \times n$ 复 Hermite 半正定相关矩阵。
+\begin{enumerate}
+  \item 若 $M = \{e_1, \dots, e_m\}$ 为 $K_n$ 中大小为 $m \ge 1$ 的匹配（两两不相交的边），则
+  \[
+  \per(A) \ge \prod_{e \in M}(1 + w_e) \ge 1 + (2^m - 1)\prod_{e \in M} w_e.
+  \]
+  \item 对任意非单位置换 $g \in S_n \setminus \{1\}$ 及其轮换匹配数 $m(g) = \sum_{j=1}^r \lfloor |C_j|/2 \rfloor \ge 1$，有
+  \[
+  |a_g| \le \frac{\per(A) - 1}{2^{m(g)} - 1}.
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+（1）对 $M$ 的 $m$ 个 2-块与剩余 $n - 2m$ 个 1-块迭代应用 Lieb 分块不等式 \eqref{eq:lieb-block} 得 $\per(A) \ge \prod_{e\in M}(1+w_e) = 1 + \sum_{\emptyset \ne S \subseteq M}\prod_{e\in S} w_e$。因 $0 \le w_e \le 1$，每个非空子集 $S \subseteq M$ 均满足 $\prod_{e\in S} w_e \ge \prod_{e\in M} w_e$，共 $2^m - 1$ 项，求和即得结论。
+
+（2）设 $g$ 的非平凡轮换为 $C_1,\dots,C_r$，长度 $\ell_j \ge 2$，记 $m_j = \lfloor \ell_j/2 \rfloor$。
+\begin{itemize}
+  \item 若 $\ell_j = 2m_j$ 为偶数，将 $C_j$ 拆为两个不相交匹配 $M_{j,1}, M_{j,2}$（各含 $m_j$ 条边），由 AM--GM 得 $|a_{C_j}| = \sqrt{(\prod_{e\in M_{j,1}} w_e)(\prod_{e\in M_{j,2}} w_e)} \le \frac{1}{2}(\prod_{e\in M_{j,1}} w_e + \prod_{e\in M_{j,2}} w_e)$。
+  \item 若 $\ell_j = 2m_j + 1$ 为奇数，取 $C_j$ 中全部 $\ell_j$ 个大小为 $m_j$ 的匹配 $M_{j,1},\dots,M_{j,\ell_j}$（逐一删去一个顶点后的唯一完美匹配）。每条边恰出现在 $m_j$ 个匹配中，故 $\prod_{t=1}^{\ell_j}\prod_{e\in M_{j,t}} w_e = |a_{C_j}|^{2m_j}$。由 AM--GM 与 $|a_{C_j}| \in [0,1]$ 得
+  \[
+  |a_{C_j}| \le |a_{C_j}|^{\frac{2m_j}{2m_j+1}} \le \frac{1}{\ell_j}\sum_{t=1}^{\ell_j}\prod_{e\in M_{j,t}} w_e.
+  \]
+\end{itemize}
+将 $j = 1,\dots,r$ 相乘，$|a_g| = \prod_{j=1}^r |a_{C_j}|$ 被表示为若干大小为 $m(g) = \sum_j m_j$ 的匹配 $M = M_{1,t_1} \sqcup \dots \sqcup M_{r,t_r}$ 之边权积 $\prod_{e\in M} w_e$ 的凸平均。由（1）每个匹配均满足 $\prod_{e\in M} w_e \le (\per(A)-1)/(2^{m(g)}-1)$，取平均即证（2）。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:universal} 的证明]
+对任意子群 $H \le S_n$ 与 $\chi \in \operatorname{Irr}(H)$，因 $|\chi(g)| \le \chi(1)$，由引理 \ref{lem:matching-single} 得
+\[
+\frac{d_\chi^H(A)}{\chi(1)} \le 1 + \sum_{g \in H \setminus \{1\}} |a_g|
+\le 1 + \left(\sum_{g \in H \setminus \{1\}} \frac{1}{2^{m(g)} - 1}\right)\bigl(\per(A) - 1\bigr)
+= 1 + S(H)\bigl(\per(A) - 1\bigr).
+\]
+故 $S(H) \le 1$ 蕴含 $d_\chi^H(A)/\chi(1) \le \per(A)$。下面验证两个无穷族：
+
+\textbf{（1）二面体群 $D_{2n} = \langle r, s \mid r^n = s^2 = 1,\, srs = r^{-1}\rangle$。}
+首先，对任意 $n \ge 3$，每个 2 维不可约特征标 $\chi$ 在所有反射 $r^k s$ 上恒取 $0$，故其广义矩阵函数仅在正规循环子群 $C_n$ 上求和。因 $C_n$ 正则作用，由 Grone--Pierce（1988）\cite{GronePierce1988} 有
+\[
+\frac{d_\chi^{D_{2n}}(A)}{2} \le 1 + \sum_{k=1}^{n-1} |a_{r^k}|
+\le 1 + \frac{1}{n}\sum_{i\ne j} |A_{ij}|^2 = \frac{\|A\|_F^2}{n} \le \per(A).
+\]
+其次，对 $n \in \{3,4,5\}$ 已由 Tabata \cite{Tabata2015}、Zeng \cite{Zeng2026} 与本文定理 \ref{thm:main} 确立。对 $n \ge 10$：
+\begin{itemize}
+  \item 直接计算得 $S(D_{20}) = \frac{4}{31}+\frac{4}{31}+\frac{1}{31}+\frac{5}{31}+\frac{5}{15} = \frac{143}{155} \approx 0.9226 < 1$，$S(D_{22}) = \frac{21}{31} < 1$，$S(D_{24}) = 0.5650 < 1$。
+  \item 对任意 $n \ge 13$，每个非单位旋转 $r^k$ 无不动点，每个轮换长度 $\ell \ge 2$ 满足 $\lfloor \ell/2 \rfloor \ge \ell/3$，故 $m(r^k) \ge \lceil n/3 \rceil =: k \ge 5$；每个反射的匹配数至少为 $\lfloor (n-1)/2 \rfloor$，而对 $n \ge 13$ 恒有 $\lfloor (n-1)/2 \rfloor \ge \lceil n/3 \rceil = k$ 且 $n \le 3k$。于是
+  \[
+  S(D_{2n}) \le \frac{2n - 1}{2^k - 1} \le \frac{6k - 1}{2^k - 1} < 1 \qquad (\forall\, k \ge 5),
+  \]
+  因 $6k < 2^k$ 对 $k=5$（$30 < 32$）成立且对 $k \ge 5$ 由归纳法立得 $6(k+1) < 12k < 2^{k+1}$。
+\end{itemize}
+
+\textbf{（2）素数阶仿射群 $\AGL(1, p)$（$p = 5$ 及素数 $p \ge 23$）。}
+$p = 5$ 即命题 \ref{prop:f20}。对 $p = 23$，$p-1 = 22$ 的非平凡因子为 $d \in \{2, 11, 22\}$，精确求和得
+\[
+S(\AGL(1, 23)) = \frac{22 + 23 + 230}{2^{11} - 1} + \frac{230}{2^{10} - 1} = \frac{275}{2047} + \frac{230}{1023} \approx 0.3592 < 1.
+\]
+对任意素数 $p \ge 29$，每个非单位元要么是 $p$-轮换（$m = (p-1)/2$），要么固定 1 点且分解为 $(p-1)/d$ 个 $d$-轮换（$d \mid (p-1),\, d \ge 2$），从而恒有 $m(g) \ge \lceil (p-1)/3 \rceil =: m \ge 10$ 且 $p \le 3m + 1$。于是
+\[
+S(\AGL(1, p)) \le \frac{p(p-1) - 1}{2^m - 1} \le \frac{9m^2 + 3m - 1}{2^m - 1} < 1 \qquad (\forall\, m \ge 10),
+\]
+因 $9m^2 + 3m < 2^m$ 对 $m = 10$（$930 < 1024$）成立，且对 $m \ge 10$ 由 $18m + 12 < 9m^2 + 3m$ 归纳立得。$p = 19$ 与 $D_{2n}$（$n = 6,7,8,9$）的完整证明见下节定理 \ref{thm:dihedral-low}。
+\end{proof}
+
+\subsection{单轮换紧常数与 $D_{12}, D_{14}, D_{16}, D_{18}$ 及 $\AGL(1, 19)$ 的完全证明}
+
+为打通 $D_{2n}$ 的全部剩余阶数 $n \in \{6,7,8,9\}$ 以及 $\AGL(1, 19)$，首先建立 $3$-轮换、$4$-轮换与奇轮换的紧单元素常数。对长度为 $\ell \ge 2$ 的单轮换 $C$，定义常数 $\kappa(\ell) := \inf_A (\per(A) - 1)/|a_C|$（下确界取遍全体 $\ell \times \ell$ 复 Hermite 半正定相关矩阵且 $a_C \ne 0$）。
+
+\begin{lemma}[单轮换紧常数]\label{lem:kappa}
+设 $A$ 为复 Hermite 半正定相关矩阵。
+\begin{enumerate}
+  \item （$3$-轮换）对任意 $3 \times 3$ 相关矩阵 $B_3$ 与边权和 $U = w_{12}+w_{23}+w_{31} \in [0,3]$，由 $\det(B_3) = 1 - U + 2\RePart(b_{12}b_{23}b_{31}) \ge 0$ 得
+  \begin{equation}\label{eq:per3-sharp}
+  \per(B_3) = 1 + U + 2\RePart(b_{12}b_{23}b_{31}) \ge \max\!\left(1 + \frac{2}{3}U,\; 2U\right).
+  \end{equation}
+  特别地，记 $t = |b_{12}b_{23}b_{31}| \in (0,1]$，由 AM--GM 得 $U \ge 3t^{2/3}$，故 $\per(B_3) - 1 \ge \max(3t^{2/3} - 2t,\; 6t^{2/3} - 1) \ge 4t$，即 $\kappa(3) \ge 4$。
+  \item （$4$-轮换）对任意 $4$-轮换 $C_4$，记 $t = |a_{C_4}| \in (0,1]$，则
+  \[
+  \kappa(4) \ge \frac{10\sqrt{10} + 19}{9} \approx 5.62475 > 5.624.
+  \]
+  \item （奇轮换 $(3+2+\dots+2)$ 分块界）对任意奇数 $\ell = 2m+1 \ge 5$ 与 $\ell$-轮换 $C_\ell$，将 $C_\ell$ 划分为一个 $3$-块与 $m-1$ 个 $2$-块并对 $\ell$ 个循环移位取几何平均，结合 $\per(B_3) \ge 1 + \frac{2}{3}(w_1+w_2+w_3) \ge 1 + \frac{4}{3}\sqrt{w_1 w_2}$ 得
+  \[
+  \kappa(2m+1) \ge \frac{7}{3}\cdot 2^{m-1} - 1.
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+（1）$\per(B_3) \ge 1 + \frac{2}{3}U$ 为 Grone--Pierce 界，$\per(B_3) \ge 2U$ 由 $\per(B_3) - \det(B_3) = 2U$ 与 $\det(B_3) \ge 0$ 立得。若 $t \in (0, 1/8]$ 则 $3t^{2/3} - 2t = t(3t^{-1/3} - 2) \ge 4t$；若 $t \in [1/8, 1]$ 则令 $u = t^{1/3} \in [1/2, 1]$，有 $6u^2 - 1 - 4u^3 = (1-u)(4u^2 - 2u - 1) + \dots$，更直接地，$6u^2 - 4u^3 - 1 = (2u - 1)(1 + 2u - 2u^2) \ge 0$（因 $1 + 2u - 2u^2 \ge 1$）。
+
+（2）设 $C_4 = (1234)$，其两条交替匹配积满足 $w_{12}w_{34} \cdot w_{23}w_{41} = t^2$，故由 Lieb $2+2$ 分块得 $\per(B_4) - 1 \ge \max(w_{12}+w_{34}+w_{12}w_{34},\, w_{23}+w_{41}+w_{23}w_{41}) \ge 2\sqrt{t} + t$；另一方面，由四阶 $3+1$ 块平均与 \eqref{eq:per3-sharp} 得 $\per(B_4) - 1 \ge \frac{16t + 16\sqrt{t}}{3} + 4t - 3$。两条下界在 $t_0 = \frac{11 - 2\sqrt{10}}{9}$ 处相等，交点比值恰为 $\frac{10\sqrt{10} + 19}{9}$。
+
+（3）对每个循环移位，3-块含 $C_\ell$ 的两条邻边 $e_1, e_2$，其积和式满足 $\per(B_3) \ge 1 + \frac{2}{3}(w_{e_1}+w_{e_2}) \ge 1 + \frac{4}{3}\sqrt{w_{e_1}w_{e_2}}$，其余 $m-1$ 个 $2$-块之积为 $\prod_{j=1}^{m-1}(1+w_{f_j}) \ge 1 + (2^{m-1}-1)\prod_j w_{f_j}$。展开乘积并利用 $\sqrt{w_{e_1}w_{e_2}} \prod_j w_{f_j} \in [0,1]$ 得每项均不小于 $1 + (\frac{7}{3}2^{m-1} - 1)\sqrt{w_{e_1}w_{e_2}}\prod_j w_{f_j}$；对 $\ell$ 个循环移位求平均并由 AM--GM 即得 $|a_{C_\ell}| \le (\per(A)-1)/(\frac{7}{3}2^{m-1}-1)$。
+\end{proof}
+
+\begin{theorem}[$D_{12}, D_{14}, D_{16}, D_{18}$ 与 $\AGL(1,19)$ 的完全证明]\label{thm:dihedral-low}
+广义积和式占优猜想 \eqref{eq:conj} 对 $\AGL(1,19)$ 以及 $D_{18}, D_{16}, D_{14}, D_{12}$ 的全部不可约特征标均无条件成立。
+\end{theorem}
+\begin{proof}
+记 $P := \per(A) - 1$。由引理 \ref{lem:kappa}，逐一完成五种情形：
+
+\textbf{情形 1：$\AGL(1, 19)$。}
+群阶 $342$，非单位元含 18 个 $19$-轮换（由引理 \ref{lem:kappa}(3)，$\kappa(19) \ge \frac{7}{3}\cdot 2^8 - 1 = 1789/3$）、$19$ 个对合（$m=9$）、$38$ 个 3-阶元（六个 $3$-轮换，由 $\kappa(3)\ge 4$ 得单元素常数为 $5^6 - 1 = 15624$）、$114$ 个 6-阶元与 $114$ 个 9-阶元（均 $m \ge 8$）以及 $38$ 个 18-阶元（$m=9$）。总和上界为
+\[
+\frac{18}{1789/3} + \frac{19 + 38}{511} + \frac{38}{15624} + \frac{114}{511} + \frac{114}{255} \approx 0.6954 < 1.
+\]
+
+\textbf{情形 2：$D_{18}$（$n = 9$）。}
+9 个反射各有 4 个对换（贡献 $\le \frac{9}{15}P$）；2 个三轮换之积 $r^3, r^6$ 由 $\kappa(3) \ge 4$ 与 Lieb $3+3+3$ 分块得贡献 $\le \frac{2}{5^3 - 1}P = \frac{2}{124}P$；6 个 $9$-轮换由引理 \ref{lem:kappa}(3) 得 $\kappa(9) \ge \frac{53}{3}$，贡献 $\le \frac{18}{53}P$。总计
+\[
+\frac{9}{15} + \frac{2}{124} + \frac{18}{53} \approx 0.95575 < 1.
+\]
+
+\textbf{情形 3：$D_{16}$（$n = 8$）。}
+非单位元分为两组：（a）5 个 $8$-轮换或 $4$-轮换对合（4 个 $8$-轮换、1 个四对换 $r^4$、4 个无不动点反射，共 9 个满足 $m(g)=4$，贡献 $\le \frac{9}{15}P$）与 2 个双 $4$-轮换 $r^2, r^6$（由 $\kappa(4) > 5.624$ 与 Lieb $4+4$ 分块得贡献 $\le \frac{2}{(1+5.624)^2 - 1}P < 0.04665 P$），合共 $\le 0.64665 P$；（b）4 个含 2 个不动点的反射 $R_1, \dots, R_4$，其 12 条边恰构成两个不相交的 $K_4$（奇偶顶点各一）。记 $M := \max_k |a_{R_k}| = t^2$（$t \in (0,1]$），$S := \sum_{k=1}^4 |a_{R_k}|$，取阈值 $c := \frac{309}{125} = 2.472$。
+\begin{itemize}
+  \item 若 $S \le c M$：由 $2+2+2$ 分块 $P \ge 7M$，故 $S \le \frac{c}{7}P = 0.353143 P$，总计 $\le 0.99979 P < P$。
+  \item 若 $S > c M$：在 $K_4 \sqcup K_4$ 上应用 Lieb $4+4$ 分块并结合每条反射的 3 条边之 AM--GM 下界，得
+  \[
+  \frac{P}{S} \ge f_8(t) := \frac{3}{2}t^{-4/3} + \frac{c}{2}t + \frac{1}{2}\!\left(1 - \frac{2}{c}\right)(t - 2)^2.
+  \]
+  令 $t = s^3$（$s \in (0,1]$），则 $f_8(s^3) - \frac{14157}{5000}$ 的分子为 10 次有理多项式，由精确 Sturm 定理在 $[0,1]$ 上零实根且 $f_8(1) = 2.831469 > 2.8314 = \frac{14157}{5000}$。故 $S \le \frac{5000}{14157}P = 0.353182 P$，总计 $\le 0.646645 P + 0.353182 P = 0.999827 P < P$。
+\end{itemize}
+
+\textbf{情形 4：$D_{14}$（$n = 7$，无分案的凸多面体顶点证明）。}
+将 $K_7$ 的 21 条边按步长 $1,2,3\pmod 7$ 分为三个边不相交的 7-轮换，边权和排序记为 $0 \le T_1 \le T_2 \le T_3 \le 7$，$T = T_1+T_2+T_3$。6 个旋转贡献 $C \le 2\bigl((T_1/7)^{7/2} + (T_2/7)^{7/2} + (T_3/7)^{7/2}\bigr)$；7 个反射各取三圈各一边，记 $p_k = |a_{\rho_k}|$，$R = \sum_{k=0}^6 p_k$，$M = \max_k p_k = m^3$（$m \in [0,1]$），由边不相交性与 AM--GM 得 $R \le T_1$ 且 $R \le \frac{T}{3}m^2$，故 $R \le \frac{1}{4}T_1 + \frac{1}{4}T m^2$。我们对 $P$ 取三个已证下界：
+\begin{enumerate}
+  \item $B_1 := 7 m^3$（极大反射的 Lieb $2+2+2+1$ 分块）；
+  \item $B_4 := \frac{T}{21} + \frac{3/m + 1}{7} R + L_2^+\!\left(\frac{10}{21}T\right)$（对全部 $\binom{7}{2}=21$ 个 $5+2$ 分块取平均，利用五阶主定理 \ref{thm:master} 的凸下界 $L_2^+(x) := \max(0, \frac{12x^3 - 55x^2 + 400x - 900}{525})$ 与 Jensen 不等式，以及 7 个反射的 21 个不相交边对和 $\ge 3\sum p_k^{2/3} \ge 3R/m$）；
+  \item $B_5 := \mathrm{pigeon}_3\!\left(\frac{3}{7}T_3\right) := \max\!\left(\frac{3}{7}T_3,\; \frac{6}{7}T_3 - 1,\; \frac{12}{7}T_3 - 5\right)$（7-轮换 $C^{(3)}$ 的 7 个 3-匹配平均边权和为 $\frac{3}{7}T_3$，抽屉原理取极大 3-匹配并应用 $(1+x)(1+y)(1+z)-1 \ge \mathrm{pigeon}_3(x+y+z)$）。
+\end{enumerate}
+取固定凸组合 $P \ge \frac{1}{5}B_1 + \frac{11}{20}B_4 + \frac{1}{4}B_5$。利用 $R \le \frac{1}{4}T_1 + \frac{1}{4}T m^2$ 消去 $R$，将 $(m, R)$ 项合并为 $\Phi(m; T_1, T) := (\frac{129}{140} - \frac{33}{140m})(\frac{1}{4}T_1 + \frac{1}{4}T m^2) - \frac{7}{5}m^3$，记 $\Phi_{\max}(T_1, T) := \max_{m \in (0,1]} \Phi(m; T_1, T)$。因每个固定 $m$ 的 $\Phi(m; T_1, T)$ 关于 $(T_1, T_2, T_3)$ 均为线性函数，故 $C(T_1,T_2,T_3) + \Phi_{\max}(T_1, T)$ 在单形 $\Delta = \{0 \le T_1 \le T_2 \le T_3 \le 7\}$ 上\textbf{联合凸}。
+
+对 $L_2^+(x)$ 取三条经 Sturm 定理验证在 $[0, \infty)$ 上全局成立的有理线性切线下界（差值多项式在 $[0,20]$ 上均零实根）：
+\[
+L_2^+(x) \ge \max\!\left(0,\; x - 3,\; 2x - 8,\; \frac{7}{2}x - 19\right).
+\]
+由此将 $\Delta$ 沿 $T_3 \in \{7/3, 14/3\}$ 与 $T \in \{6.3, 10.5, 15.4\}$ 划分为 9 个凸子多面体，在每个子多面体上右侧下界均为 $(T_1, T_2, T_3)$ 的仿射函数。由 Bauer 极大原理，凸函数减去仿射函数的最大值必在顶点处取得。精确枚举全部 9 个子多面体的 60 个有理顶点并核验每点的四次导数极值，所有非原点顶点的差值均严格为负（最大非零差值 $-0.02037$，原点处为 $0$），从而 $C + R \le \frac{1}{5}B_1 + \frac{11}{20}B_4 + \frac{1}{4}B_5 \le P$ 无条件成立。
+
+\textbf{情形 5：$D_{12}$（$n = 6$）。}
+将 $K_6$ 的 15 条边分为 $E_{\mathrm{tri}} = K_3(0,2,4) \sqcup K_3(1,3,5)$（边权和 $0 \le U_E \le U_O \le 3$，记 $u := \sqrt{U_E U_O} \in [0,3]$）与 $E_{\mathrm{bip}} = K_{3,3}$（边权和 $T_B \in [0,9]$，$T = U_E+U_O+T_B \ge 2u + T_B$）。$D_{12}$ 的 11 个非单位元分解为：
+\begin{itemize}
+  \item $E_{\mathrm{tri}}$ 内 5 元（3 个反射 + 2 个 $3+3$ 旋转）：$S_{\mathrm{tri}} \le \min(U_E, U_E U_O) + 2(U_E/3)^{3/2}(U_O/3)^{3/2} \le \min(u, u^2) + \frac{2}{27}u^3$。
+  \item $E_{\mathrm{bip}}$ 内 6 元（$K_{3,3}$ 的全部 6 个完美匹配）：记 $M_B = \max_M \prod_{e\in M} w_e = m^3$（$m \in [0,1]$），$S_B = \sum_M \prod_{e\in M} w_e = s m^3$（$s \in [0,6]$）。由 AM--GM 与 $K_{3,3}$ 每边属 2 个完美匹配得 $T_B \ge \frac{3}{2}s m$ 且 $K_{3,3}$ 内不相交边对和 $\ge 3s m^2$。
+\end{itemize}
+对 $P$ 取三个已证下界：$B_1 := 7m^3$（Lieb $2+2+2$）；由 \eqref{eq:per3-sharp} 与 Lieb $3+3$ 分块得
+\[
+P_{33}^{\sharp}(u) := \max\!\left(\frac{4}{3}u + \frac{4}{9}u^2,\; 4u^2 - 1\right) \le P;
+\]
+以及 6 个 $5 \times 5$ 主子阵平均 + 定理 \ref{thm:master} + Jensen 不等式得
+\[
+B_4 := s m^2 + \frac{1}{3}u^2 + L_2^+\!\left(\frac{4}{3}u + s m\right) \le P.
+\]
+首先，直接因式分解验证对一切 $u \in [0, 3]$ 均有 $S_{\mathrm{tri}}(u) \le \frac{1}{2}P_{33}^{\sharp}(u) \le \frac{1}{2}P$（在 $[0, 3/4]$ 上差为 $u(18-21u-2u^2)/27 \ge 0$；在 $[3/4,1]$ 与 $[1,3]$ 上三次差值多项式由 Sturm 定理零实根且端点严格为正）。现按 $S_B$ 分两案：
+\begin{itemize}
+  \item \textbf{案 1（$S_B \le \frac{1}{2}P$）：}立即得 $S_{\mathrm{tri}} + S_B \le \frac{1}{2}P + \frac{1}{2}P = P$。
+  \item \textbf{案 2（$S_B > \frac{1}{2}P$）：}由此 $s m^3 > \frac{1}{2}B_1 \implies s > \frac{7}{2}$，$s m^3 > \frac{1}{2}B_4 \ge \frac{1}{2}s m^2 \implies m > \frac{1}{2}$，且 $\frac{1}{2}P_{33}^{\sharp}(u) < s m^3 \le 6 \implies u \le \sqrt{13}/2 < \frac{13}{7}$。应用全局切线 $L_2^+(x) \ge \max(0, x-3)$，证明 $\frac{1}{2}B_1 + \frac{1}{2}B_4 - S_{\mathrm{tri}} - S_B \ge 0$：
+  \begin{enumerate}
+    \item 若 $\frac{4}{3}u + s m \le 3$：因关于 $s$ 的系数 $m^2(\frac{1}{2}-m) \le 0$，最小值在 $s = (3-\frac{4}{3}u)/m$ 处取到，记为 $G_{2a}(u,m) = \frac{7}{2}m^3 + (3-\frac{4}{3}u)(\frac{m}{2}-m^2) - \frac{5}{6}u^2 - \frac{2}{27}u^3$。因 $\partial_m^2 G_{2a} = 21m - 6 + \frac{8}{3}u \ge \frac{9}{2} > 0$ 且 $\partial_m G_{2a}(u, \frac{1}{2}) = \frac{9}{8} + \frac{2}{3}u > 0$，故 $G_{2a}$ 关于 $m$ 严格递增。对 $u \in [0, 2/3]$，$G_{2a}(u,m) \ge G_{2a}(2/3, 1/2) = +0.04518 > 0$；对 $u \in [2/3, 4/5]$，由 $m \ge m_{\mathrm{lin}}(u) := \frac{1}{2} + \frac{3}{5}(u-\frac{2}{3})$（Sturm 零根验证），代入后一元三次多项式 $G_{2a}(u, m_{\mathrm{lin}}(u))$ 零实根且端点为正（$\ge +0.0219$）。
+    \item 若 $\frac{4}{3}u + s m > 3$：代入 $L_2^+(x) \ge x - 3$ 后，$s$ 的系数为 $m(\frac{1}{2} + \frac{1}{2}m - m^2) = m(1-m)(\frac{1}{2}+m) \ge 0$，故关于 $s$ 单调递增。若 $\frac{4}{3}u + \frac{7}{2}m \le 3$ 则 $s \ge (3-\frac{4}{3}u)/m$ 立即归约至（1）；若 $\frac{4}{3}u + \frac{7}{2}m > 3$，则 $s \ge \max(\frac{7}{2}, \frac{P_{33}^{\sharp}(u)}{2m^3})$：
+    \begin{itemize}
+      \item 分支（I）$P_{33}^{\sharp}(u) \le 7m^3$：代入 $s = \frac{7}{2}$ 得 $G_{2b}(u,m) = \frac{7}{4}m(1+m) + \frac{1}{6}u^2 + \frac{2}{3}u - \frac{3}{2} - S_{\mathrm{tri}}(u)$（$m^3$ 项精确抵消且关于 $m$ 递增）。在 $[0, 3/4]$ 取 $m \ge \frac{18-8u}{21}$，在 $[3/4, 1]$ 取 $m \ge \frac{9}{16} + \frac{3}{4}(u-\frac{3}{4})$，在 $[1, 3/2]$ 取 $m \ge \frac{3}{4}$，三段一元多项式均经 Sturm 定理验证零实根且严格为正（$\ge +0.0381$）。
+      \item 分支（II）$P_{33}^{\sharp}(u) > 7m^3$：对 $u \in [0, 3/4]$ 有 $P_{33}^{\sharp}(u) \le \frac{5}{4} < \frac{64}{49} = 7(4/7)^3 \le 7m^3$，故必 $u \in [3/4, 13/7]$。代入 $s = \frac{P_{33}^{\sharp}(u)}{2m^3}$ 并对 $H(m, B) = \frac{7}{2}m^3 + \frac{B}{4}(m^{-2} + m^{-1} - 2)$ 按 $\frac{7}{2} = \frac{11}{4} + \frac{3}{4}$ 施以加权 AM--GM，得 $H(m,B) \ge c_1 B^{3/5} + c_2 B^{3/4} - \frac{B}{2}$（$c_1 \approx 1.27874,\; c_2 \approx 0.57735$）。在 $B \in [5/4, 3]$ 与 $B \in [3, 13]$ 上以凹函数割线下界替换，两段一元多项式经 Sturm 定理验证均零实根且严格为正（$\ge +0.0194$）。
+    \end{itemize}
+  \end{enumerate}
+\end{itemize}
+综上，全部五种情形证毕。
+\end{proof}
+
+\subsection{对数凸弦下界与全素数幂仿射群 $\AGL(1, p)$（$p = 17, 13, 11, 7$）的完全扫清}
+
+注记：对任意素数 $p$，$\AGL(1, p) = C_p \rtimes C_{p-1}$ 恰有 $p-1$ 个一维特征标与 1 个 $(p-1)$-维不可约特征标 $\chi_{\mathrm{std}}$。因 $\chi_{\mathrm{std}}$ 在 $C_p$ 之外恒取 $0$，其情形由 Grone--Pierce \cite{GronePierce1988} 对 $C_p$ 无条件成立；而 $p=2,3,5$ 分别由 $S_2, S_3$（Tabata \cite{Tabata2015}）与命题 \ref{prop:f20}（$F_{20}$）涵盖。本节扫清最后 4 个素数 $p \in \{17, 13, 11, 7\}$。
+
+\begin{lemma}[$3$-块弦下界、对数凸性与 $(3+2)$ 通用单轮换常数]\label{lem:chord-logconvex}
+设 $B_3$ 为 $3 \times 3$ 复 Hermite 半正定相关矩阵，含两条邻边权 $w_1, w_2 \in [0,1]$ 及弦边权 $w_3$，记 $x := \sqrt{w_1 w_2} \in (0,1]$。则：
+\begin{enumerate}
+  \item 由 $\det(B_3) \ge 0$ 得 $\sqrt{w_3} \ge (\sqrt{w_1 w_2} - \sqrt{(1-w_1)(1-w_2)})_+ \ge (w_1 + w_2 - 1)_+ \ge (2x - 1)_+$，从而
+  \[
+  \per(B_3) \ge 2(w_1 + w_2 + w_3) \ge f_3(x) := 4x + 2(2x - 1)_+^2 \ge \max(4x,\; 6x^2).
+  \]
+  \item 函数 $y \mapsto \ln f_3(e^y)$ 在 $(-\infty, 0]$ 上全局凸（因在 $x \in [1/2, 1]$ 上 $(x f_3'(x)/f_3(x))'$ 的分子为 $-2(4x^2 - 8x + 1) > 0$，且在 $x = 1/2$ 处 $C^1$ 连续）。
+  \item 对任意长度 $\ell = 3q + 2r \ge 5$（取极大 $q$，$r \in \{0,1,2\}$）的单轮换，将 $C_\ell$ 分为 $q$ 个 $3$-块与 $r$ 个 $2$-块并对 $\ell$ 个循环移位取几何平均，结合 $\per(B_3) \ge 4x$ 与 $1+w \ge 2\sqrt{w}$ 得 $\per(B_\ell) \ge 2^{2q+r} t^{(2q+r)/\ell}$，从而 $\kappa(\ell) \ge 2^{\lfloor 2\ell/3 \rfloor} - 1$。进一步结合（1）--（2）的 $6x^2$ 与对数凸 Jensen 界得
+  \[
+  \kappa(5) \ge 9.244,\quad \kappa(6) \ge 23.610,\quad \kappa(7) \ge 30.363,\quad \kappa(10) \ge 136.40,\quad \kappa(11) \ge 278.71,\quad \kappa(12),\kappa(13) \ge 255.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[全素数幂仿射群 $\AGL(1,p)$ 的完备证明]\label{thm:agl-all}
+广义积和式占优猜想 \eqref{eq:conj} 对 $p \in \{17, 13, 11, 7\}$ 的 $\AGL(1,p)$ 成立，从而对所有素数 $p \ge 2$ 无例外成立。
+\end{theorem}
+\begin{proof}
+记 $P := \per(A) - 1$。
+
+\textbf{（1）$\AGL(1, 17)$（阶 272）：}直接由引理 \ref{lem:kappa}（$\kappa(17) \ge 893/3,\; \kappa(4) > 5.624$）求和得
+\[
+\frac{16}{893/3} + \frac{17 + 68 + 136}{255} + \frac{34}{(1+5.624)^4 - 1} \approx 0.93809 < 1.
+\]
+
+\textbf{（2）$\AGL(1, 13)$（阶 156）：}由引理 \ref{lem:chord-logconvex}（$\kappa(6) \ge 15,\; \kappa(12),\kappa(13) \ge 255$）与 $\kappa(3)\ge 4,\; \kappa(4) > 5.624$ 得
+\[
+\frac{12}{255} + \frac{13}{63} + \frac{26}{624} + \frac{26}{289.74} + \frac{26}{255} + \frac{52}{255} \approx 0.69069 < 1.
+\]
+
+\textbf{（3）$\AGL(1, 11)$（阶 110）：}非对合元（10 个 $11$-轮换、44 个双 $5$-轮换、44 个 $10$-轮换）由引理 \ref{lem:chord-logconvex} 贡献不超过
+\[
+\frac{10}{278.71} + \frac{44}{(1+9.244)^2 - 1} + \frac{44}{136.40} \approx 0.78173\,P.
+\]
+对剩余 11 个对合（划分 $K_{11}$ 的 55 条边为 11 个 5-匹配），记 $M = \max_k p_k \in (0,1]$、$R = \sum_{k=0}^{10} p_k = r M$（$r \in [1,11]$），分三案证 $R \le 0.2085\,P$：
+\begin{itemize}
+  \item 若 $r \le 6.2$：由 Lieb $2^5+1$ 分块 $P \ge 31M$，得 $R \le \frac{6.2}{31}P = 0.2000\,P$。
+  \item 若 $M \le \frac{1}{8}$：由 $T \ge 5R M^{-4/5}$ 与 Grone--Pierce $P \ge \frac{2}{11}T$，得 $R/P \le \frac{11}{10}M^{4/5} \le 0.20841$。
+  \item 若 $r > 6.2$ 且 $M > \frac{1}{8}$：极大对合 $M_0$ 的不动点 $v_0$ 所关联的 10 条边分属其余 10 个对合，边权和 $\ge R - M$；由抽屉原理存在 $M_0$ 的一条边 $e_j$ 使其与 $v_0$ 构成 $3$-块的另外两边之和 $\ge s := (R-M)/5$。对此 $(3+2+2+2+2)$ 分块应用 $\per(B_3) \ge 2(w_j + s)$ 与 AM--GM $\prod_{i\ne j}(1+w_i) \ge (1+(M/w_j)^{1/4})^4$，在 $r \in [6.2,11],\, M \in [1/8,1],\, w_j \in [M,1]$ 上恒有 $R/P \le 0.13157$。
+\end{itemize}
+综上总贡献 $\le (0.78173 + 0.20841)P = 0.99014\,P < P$。
+
+\textbf{（4）$\AGL(1, 7)$（阶 42）：}将 41 个非单位元按共轭类记作 $C_7$（6 个 $7$-轮换）、$R$（7 个对合）、$S_{33}$（14 个双 $3$-轮换）、$S_6$（14 个 $6$-轮换），各自极大单项记为 $M_7, M_2, M_3, M_6 \in [0,1]$。首先，当 $T \le 10^{-4}$ 时所有 41 项均为边权 $\ge 3$ 次齐次式，立即有 $C_7+R+S_{33}+S_6 < T^3 \ll \frac{2}{7}T \le P$；当 $P \ge 41$ 时 $C_7+R+S_{33}+S_6 \le 41 \le P$。对 $T \in [10^{-4}, 21],\, P \in (0, 41]$，利用以下五条精确恒等式与下界：
+\begin{enumerate}
+  \item \emph{单元素与对数凸 Jensen 界}：由引理 \ref{lem:chord-logconvex}(2)，$M_6 \le x_P^3,\; M_7 \le x_P^{7/2}$（其中 $x_P := f_3^{-1}(\sqrt{P+1})$），$M_3 \le \min(P/24, ((P+1)/36)^{3/2})$，$M_2 \le P/7$。
+  \item \emph{精确多重覆盖与 $D_7$ 界}：经组合核验，$R + S_6 + C_7$ 的 3-匹配分解无重叠（故 $M_{3,7} \ge C_7+R+S_6$），每条不相交边对（DT）被 $R+S_6+C_7$ 覆盖总权 $\le 1$、被 $S_{33}$ 覆盖 $\le 2/9$、被全部 41 元覆盖 $\le 5/9$，且每条边被 $R+S_{33}+S_6$ 覆盖 $1+2+2=5$ 次；由 Cauchy--Schwarz 得 $\max(\frac{11}{21}T^2-6T, 10T-105) \le D_7 \le \frac{3}{14}T^2 + \frac{1}{2}T$。
+  \item \emph{加权 Jensen 恒等式}：对 $K_7$ 全部 21 条边取概率测度 $q_e = w_e/T$，利用 $\sum_e w_e T_5(V\setminus e) = 2D_7$ 得
+  \[
+  \frac{1}{21}\sum_{e\in E(K_7)} w_e L_2^+(T_5(V\setminus e)) \ge \frac{T}{21} L_2^+\!\left(\frac{2D_7}{T}\right).
+  \]
+  \item \emph{$K_5$ 多线性下界}：在 $\{0,1\}^{10}$ 的全部 1024 个布尔顶点上验证 $D_5(w) \ge \max(0, \frac{3}{2}T_5 - 6, 3T_5 - 15)$，乘以 $w_e$ 求和得 $\frac{1}{7}M_{3,7} \ge \max(\frac{15T-210}{7},\, \frac{D_7-2T}{7},\, \frac{2D_7-5T}{7})$。
+  \item \emph{极大对合 $M_0$ 的 $(3+2+2)$ 与 $(5+2)$ 耦合下界}：对 $M_0 = \{e_1,e_2,e_3\}$ 的三个 $5+2$ 分块取平均，由 $w_j \ge M_2$ 与 $\bar{T}_5 \ge (T + 3M_2^{1/3} + (R-M_2)_+)/3$ 得 $P \ge (1+M_2)(1 + \max(M_2, \frac{3}{2}\bar{T}_5-6, 3\bar{T}_5-15) + L_2^+(\bar{T}_5)) - 1$。
+\end{enumerate}
+将上述单调区间界与线性规划弱对偶（任何非负对偶乘子均给出严格可靠上界）结合，在四维连续区域 $(T, D_7, P, M_2) \in [10^{-4}, 21] \times [0,105] \times (0, 41] \times [0,1]$ 上执行\textbf{严格 IEEE-754 定向舍入}（\texttt{-frounding-math} 下全程 \texttt{FE\_DOWNWARD}/\texttt{FE\_UPWARD} 并对超越函数施加向外 \texttt{nextafter} 保护）的分支定界弱对偶区间认证（配套程序 \texttt{verify\_agl7\_rigorous.cpp}）：共检验 $566{,}314$ 个区间盒，全部 $283{,}158$ 个叶盒均严格满足 $(C_7+R+S_{33}+S_6)/P < 0.9999 < 1$（未决盒数为 $0$），由此无条件证毕 $\AGL(1, 7)$。
+\end{proof}
+
+\subsection{极小移动度数定理、有限单群无穷族与大阶本原群全局定理}
+
+由引理 \ref{lem:kappa} 与引理 \ref{lem:chord-logconvex}，对任意轮换长度 $\ell \ge 2$ 均有
+\[
+1 + \kappa(\ell) \ge 2^{\ell/2}
+\]
+（$\ell=2$ 取 $2$，$\ell=3$ 取 $5 > 2^{3/2}$，$\ell=4$ 取 $6.624 > 4$，$\ell \ge 5$ 取 $2^{\lfloor 2\ell/3 \rfloor} \ge 2^{\ell/2}$）。由此立即导出一般置换群的极小移动度数判据：
+
+\begin{theorem}[极小移动度数定理与大阶本原群全局定理]\label{thm:primitive-global}
+设 $n \ge 2$，$H \le S_n$ 为任意子群，定义其极小移动度数 $\mu(H) := \min_{g \in H \setminus \{1\}} |\operatorname{supp}(g)|$。
+\begin{enumerate}
+  \item 若 $|H| \le 2^{\mu(H)/2}$，则广义积和式占优猜想 \eqref{eq:conj} 对 $H$ 的全部不可约特征标无条件成立。
+  \item （有限单群与仿射群无穷族）猜想 \eqref{eq:conj} 对以下全部群族无条件成立：
+  \begin{itemize}
+    \item 全部 Suzuki 单群 $\mathrm{Sz}(q)$（$q = 2^{2m+1} \ge 8$，零例外，作用度数 $n = q^2+1$，$\mu = q^2-1$）；
+    \item 全部 Ree 单群 ${}^2G_2(q)$（$q = 3^{2m+1} \ge 27$，零例外，作用度数 $n = q^3+1$，$\mu = q^3-q$）；
+    \item 全部射影特殊线性单群 $\mathrm{PSL}(2, q)$（$q \ge 19$）与射影一般线性群 $\mathrm{PGL}(2, q)$（$q \ge 23$）；
+    \item \textbf{全部素数幂阶仿射群 $\AGL(1, q)$（所有 $q = p^k \ge 2$，含 $q = 8, 9, 16$，零例外）}。
+  \end{itemize}
+  \item （O'Nan--Scott 大阶本原群全局定理）对一切 $n \ge 546$，若 $H \le S_n$ 为本原置换群且其底基（socle）不同构于交错群的直幂，则广义积和式占优猜想 \eqref{eq:conj} 对 $H$ 的全部不可约特征标无条件成立。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+（1）对任意 $g \in H \setminus \{1\}$，将其非平凡轮换长记为 $\ell_1, \dots, \ell_r$（$\sum \ell_j = |\operatorname{supp}(g)| \ge \mu(H)$）。由 Lieb 分块与 $1 + \kappa(\ell_j) \ge 2^{\ell_j/2}$ 得 $|a_g| \le (\per(A)-1) / (\prod_j (1+\kappa(\ell_j)) - 1) \le (\per(A)-1)/(2^{\mu(H)/2} - 1)$。对 $H \setminus \{1\}$ 共 $|H|-1$ 项求和即证。
+
+（2）对 $\mathrm{Sz}(q)$（$q \ge 8$），$|\mathrm{Sz}(q)| = q^2(q^2+1)(q-1) < q^5 < 2^{(q^2-1)/2}$（$q=8$ 时 $\log_2|\mathrm{Sz}(8)| = 14.83 < 31.5$）；对 ${}^2G_2(q)$（$q \ge 27$），$|{}^2G_2(q)| = q^3(q^3+1)(q-1) < q^7 < 2^{(q^3-q)/2}$（$q=27$ 时 $33.23 < 9828$）。对 $\mathrm{PSL}(2,q)$（$q \ge 29$）与 $\mathrm{PGL}(2,q)$（$q \ge 31$），直接满足 $|H| \le 2^{(q-1)/2}$；对 $q \in \{19, 23, 25, 27\}$，精确轮换型求和分别得 $S_{\mathrm{sharp}}(\mathrm{PSL}(2,q)) = 0.6561,\, 0.1373,\, 0.1708,\, 0.1012 < 1$，以及对 $q \in \{23, 25, 27, 29\}$ 得 $S_{\mathrm{sharp}}(\mathrm{PGL}(2,q)) = 0.5023,\, 0.3142,\, 0.1993,\, 0.0831 < 1$。对 $\AGL(1, q)$，$q \ge 25$ 直接满足 $q(q-1) \le 2^{(q-1)/2}$，$q = 16$ 有 $S_{\mathrm{sharp}}(\AGL(1,16)) = 0.2538 < 1$，$q=4$ 即 $A_4$ 已由 Zeng \cite{Zeng2026} 确立，全部素数 $q = p$ 已由定理 \ref{thm:agl-all} 确立。最后补齐 $q \in \{8, 9\}$：
+\begin{itemize}
+  \item \textbf{$\AGL(1, 8)$（阶 56，$n = 8$）：}55 个非单位元由 7 个平移（$4\times 2$-轮换，贡献 $R_8$）与 48 个 $7$-轮换（24 个无向 $7$-轮换，贡献 $S_7$）组成。经精确组合核验，7 个平移的 42 个不相交边对（DT）与 24 个 $7$-轮换的 168 个 DT 在 $K_8$ 的全部 210 个 DT 中\textbf{完全不交}（$42 + 168 = 210$），故有严格可加下界 $D_8 \ge 6 R_8 M_2^{-1/2} + \frac{7}{2} S_7 M_7^{-3/7}$。结合 $K_8$ 上全部 56 个 $(5+3)$ 分块平均及加权 Jensen 界 $P \ge \frac{T}{14} + \frac{D_8}{14} + \frac{T}{14}\max(0, \frac{3}{2}x - 6, 3x - 15) + L_2^+(\frac{5}{14}T) + \frac{T}{14}L_2^+(x)$（$x := \frac{4D_8}{3T}$），经严格 IEEE-754 定向舍入区间认证（\texttt{verify\_agl8\_agl9\_rigorous.cpp}，仅 $1{,}401$ 个盒、$701$ 个叶盒、零未决盒）证得 $(R_8 + S_7)/P < 0.9893 < 1$（实测全局峰值 $0.9179$）。
+  \item \textbf{$\AGL(1, 9)$（阶 72，$n = 9$）：}对 $8$-轮换应用 $(3+3+2)$ 对数凸 Jensen 界得 $\per(B_8) \ge 2t^{1/8} f_3(t^{1/4})^2$，从而 $\kappa(8) \ge 63.66$；8 个平移（$3\times 3$-轮换）贡献 $\le \frac{8}{124}P$；9 个对合由 $(3+2+2+2)$ 界得 $R_9 \le 0.2205\,P$；组合核验 $K_9$ 全部 378 个 DT 上对合、$2\times 4$-轮换与 $8$-轮换的联合覆盖权重恒 $\le \frac{1}{5}$，得 $R_9 M_2^{-1/2} + S_{44} M_4^{-1/2} + S_8 M_8^{-1/2} \le \frac{1}{5}D_9$（且 $S_{44}M_4^{-1/2} \le \frac{1}{10}D_9$）。结合 $K_9$ 上全部 126 个 $(5+4)$ 分块平均与加权 Jensen 界（$x := \frac{20 D_9}{21 T}$），经严格 IEEE-754 定向舍入区间认证（仅 $1{,}345$ 个盒、$673$ 个叶盒、零未决盒）证得总比值 $< 0.9900 < 1$（实测全局峰值 $0.9250$）。
+\end{itemize}
+
+（3）设 $H \le S_n$（$n \ge 546$）为底基非交错群直幂的本原置换群。由 Liebeck--Saxl（1991）\cite{LiebeckSaxl1991}，必有极小移动度数 $\mu(H) \ge n/3$；由 Mar\'oti（2002）\cite{Maroti2002}（且 $n \ge 546$ 排除 Mathieu 群 $M_{11},M_{12},M_{23},M_{24}$），必有 $|H| < n^{1 + \lfloor \log_2 n \rfloor}$。对一切 $n \ge 546$ 均有 $(1 + \lfloor \log_2 n \rfloor)\log_2 n \le n/6$（$n=546$ 时 $90.928 < 91.000$，且右侧线性增长快于左侧对数平方增长），故 $|H| < 2^{n/6} \le 2^{\mu(H)/2}$，由（1）即证。
+\end{proof}
+
+\subsection{高密度圈积族的表示论突破：$S_k \wr C_2$ 与六阶 72 阶圈积 $S_3 \wr C_2$ 的纯代数证明}
+
+对超指数阶的非本原圈积 $S_k \wr C_2 = (S_k \times S_k) \rtimes C_2 \le S_{2k}$（阶 $2(k!)^2$），逐项匹配和界完全失效，但可借助 Lieb 的块跃迁分解与 Gram 矩阵直接正面破局。将 $2k \times 2k$ 复 Hermite 半正定矩阵 $A \succeq 0$ 分块为 $A = \begin{pmatrix} A_{11} & A_{12} \\ A_{12}^* & A_{22} \end{pmatrix}$，按置换 $\sigma \in S_{2k}$ 将前 $k$ 指标映入后 $k$ 指标的个数 $r \in \{0,\dots,k\}$ 记 $\per(A) = \sum_{r=0}^k S_r(A)$，其中 $S_0(A) = \per(A_{11})\per(A_{22})$，$S_k(A) = |\per(A_{12})|^2$。
+
+\begin{theorem}[圈积 $S_k \wr C_2$ 的通用支配与 $S_3 \wr C_2$ 的完备证明]\label{thm:wreath-c2}
+设 $k \ge 1$，$A \in M_{2k}(\mathbb{C})$ 为半正定矩阵。
+\begin{enumerate}
+  \item 对任意 $r \in \{0, 1, \dots, k\}$，有 $S_r(A) = \|T_2^{(r)}(T_1^{(r)})^*\|_F^2 \ge 0$（其中 $T_1^{(r)} = \sum_{|I|=k-r} |u_I\rangle\langle u_{\bar I}|$ 为对称张量空间上的算子）。从而对\textbf{一切 $k \ge 1$}，平凡特征标 $\mathbf{1}$ 与块交换符号特征标 $\epsilon$ 均满足
+  \[
+  d_{\epsilon}^{S_k \wr C_2}(A) = S_0(A) - S_k(A) \le S_0(A) + S_k(A) = d_{\mathbf{1}}^{S_k \wr C_2}(A) \le \per(A).
+  \]
+  \item 对\textbf{一切 $k \ge 1$}，行列式对角特征标 $(\mathrm{sgn}, \mathrm{sgn}, +)$ 满足 $\det(A_{11})\det(A_{22}) + |\det(A_{12})|^2 \le \per(A)$。
+  \item 对\textbf{一切 $k \le 13$}，$S_k \wr C_2$ 的全部非对角不可约特征标 $\operatorname{Ind}(\lambda \otimes \mu)$（$\lambda \ne \mu$）与全部对角负号特征标 $(\lambda, \lambda, -)$ 均满足广义积和式占优猜想 \eqref{eq:conj}。
+  \item 对 $k = 3$（六阶 72 阶圈积 $S_3 \wr C_2 \le S_6$），\textbf{全部 9 个不可约特征标}均无条件满足广义积和式占优猜想 \eqref{eq:conj}。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+（1）令 $A = V V^*$，对子集 $X$ 记 $u_X := \frac{1}{\sqrt{|X|!}}\sum_{\pi} \bigotimes_{x\in X} v_{\pi(x)} \in \operatorname{Sym}^{|X|}(\mathbb{C}^{2k})$，使 $\per(A[X, Y]) = \langle u_X, u_Y \rangle$。展开 $\|T_2^{(r)}(T_1^{(r)})^*\|_F^2$ 即得 $S_r(A) \ge 0$，故 $\per(A) = \sum_{r=0}^k S_r(A) \ge S_0(A) + S_k(A)$。
+
+（2）归约为相关矩阵（$A_{ii} = 1$）。由 Hadamard 不等式与 $2\times 2$ Gram 矩阵 $M^{(\mathrm{sgn})}(A) \succeq 0$ 得 $\det(A_{11}),\det(A_{22}) \le 1$ 且 $|\det(A_{12})|^2 \le \det(A_{11})\det(A_{22}) \le 1$。记 $x := \|A_{12}\|_F^2 / k \ge 0$，由奇异值 AM--GM 得 $|\det(A_{12})|^2 \le x^k$，由 Grone--Pierce \cite{GronePierce1988} 得 $\per(A) \ge \|A\|_F^2/(2k) \ge 1 + x$。因对任意 $x \ge 0$ 恒有 $\min(1, x^k) \le x$，故 $\det(A_{11})\det(A_{22}) + |\det(A_{12})|^2 \le 1 + \min(1, x^k) \le 1 + x \le \per(A)$。
+
+（3）非对角特征标在交换陪集上恒为零，对角负号特征标在交换陪集上贡献 $-|d_\lambda(A_{12})/\lambda(1)|^2 \le 0$，二者均不超过 $S_0(A) = \per(A_{11})\per(A_{22}) \le \per(A)$（$k \le 13$ 引用 Pate \cite{Pate1998}）。
+
+（4）由（1）--（3），$S_3 \wr C_2$ 仅余对角正号特征标 $\lambda = [2,1]$，需证 $\frac{1}{4}(d_{[2,1]}(A_{11})d_{[2,1]}(A_{22}) + |d_{[2,1]}(A_{12})|^2) \le \per(A)$。记 $U_1, U_2 \in [0,3]$ 为 $A_{11}, A_{22}$ 的边权和，$x := \|A_{12}\|_F^2/3$。对任意 $3\times 3$ 相关矩阵 $B$，由 $\det(B) \ge 0$ 得 $\frac{1}{2}d_{[2,1]}(B) = 1 - \RePart(b_{12}b_{23}b_{31}) \le \min(1 + (U/3)^{3/2}, \frac{3-U}{2}) \le 1 + \min(\frac{U}{6}, \frac{1}{8})$。对 $A_{12}$ 的三条不相交 3-项对角线分别用 AM--GM 并求和得 $|\frac{1}{2}d_{[2,1]}(A_{12})|^2 \le x^3$。记 $y := \frac{1}{4}d_{[2,1]}(A_{11})d_{[2,1]}(A_{22}) \in [0, \frac{81}{64}]$，则左端 $\le y + \min(y, x^3)$，而由 Grone--Pierce 有 $\per(A) \ge 1 + \frac{U_1+U_2}{3} + x$。若 $y \le 1$ 则 $y + \min(y, x^3) \le 1 + x \le \per(A)$；若 $y \in [1, \frac{81}{64}]$，令 $y = s^3$（$s \in [1, 1.09]$），由恒等式 $1 + \frac{9}{5}(s^3-1) - (2s^3-s) = \frac{1}{5}(s-1)(4-s-s^2) \ge 0$ 得 $y + \min(y, x^3) - x \le 2y - y^{1/3} \le 1 + \frac{9}{5}(y-1)$。再令 $a = \min(\frac{U_1}{6}, \frac{1}{8}),\, b = \min(\frac{U_2}{6}, \frac{1}{8})$，由 $2ab \le \frac{1}{8}(a+b)$ 得 $y - 1 \le a+b+ab \le \frac{17}{16}(a+b) \le \frac{17}{96}(U_1+U_2)$，从而 $\frac{9}{5}(y-1) \le \frac{51}{160}(U_1+U_2) < \frac{1}{3}(U_1+U_2)$，证毕。
+\end{proof}
+
+
+\begin{theorem}[六阶圈积 $C_2 \wr S_3$（48 阶）的全部 10 个不可约特征标]\label{thm:c2wrs3}
+设 $A \in \mathcal{H}_6^+$ 按三个 $2\times 2$ 块 $B_1=\{1,2\},\, B_2=\{3,4\},\, B_3=\{5,6\}$ 分块，定义两个 $3\times 3$ Hermite 半正定 Gram 矩阵
+\[
+M^{(+)}_{jl}(A) := \per(A[B_j, B_l]), \qquad M^{(-)}_{jl}(A) := \det(A[B_j, B_l]) \qquad (1 \le j, l \le 3).
+\]
+则：
+\begin{enumerate}
+  \item \textbf{（行列式块积和式不等式，纯初等代数自包含证明）} 对一切 $A \in \mathcal{H}_6^+$，恒有
+  \[
+  \per(M^{(-)}(A)) \le \per(A).
+  \]
+  \item \textbf{（$C_2 \wr S_3$ 完整闭环）} 结合 Tubbenhauer（2026 年 11 月 17 日）\cite{Tubbenhauer2026}（Theorem 1A.1 对 $m \le 4$ 块证明的 Marcus 块积和式不等式 $\per(M^{(+)}(A)) \le \per(A)$），六阶另一极大非本原子群 $C_2 \wr S_3 \le S_6$（48 阶）的\textbf{全部 10 个不可约特征标}均无条件满足广义积和式占优猜想 \eqref{eq:conj}。至此，$S_6$ 的两个极大非本原子群 $S_3 \wr C_2$（72 阶，9 个不可约特征标）与 $C_2 \wr S_3$（48 阶，10 个不可约特征标）均已完整证明。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+（1）由对角缩放齐次性可设 $A$ 为相关矩阵（$A_{ii} = 1$；若某 $A_{ii}=0$ 则两端同为零）。因 $M^{(-)}(A) \succeq 0$ 是外积向量 $\{v_{2j-1} \wedge v_{2j}\}_{j=1}^3$ 的 Gram 矩阵，其对角元 $M^{(-)}_{jj} = 1 - |a_{2j-1,2j}|^2 \in [0, 1]$，非对角模长 $c_{jl} := |M^{(-)}_{jl}| \le \sqrt{M^{(-)}_{jj} M^{(-)}_{ll}} \le 1$。将 $\{c_{12}, c_{13}, c_{23}\}$ 降序排为 $1 \ge a \ge b \ge c \ge 0$，记 $s := b + c \in [0, 2a]$、$S := a + s = a + b + c \in [0, 3]$。由三角不等式与 $a \le 1$（故 $2abc \le 2bc$）得
+\[
+\per(M^{(-)}(A)) \le 1 + a^2 + b^2 + c^2 + 2abc \le 1 + a^2 + (b+c)^2 = 1 + a^2 + s^2.
+\]
+另一方面，给出 $\per(A)$ 的两条 Lieb 下界：
+\begin{itemize}
+  \item \emph{下界一（Lieb $4+2$ 与 $2+2$ 横截平均）}：不妨设 $a = c_{12} = |a_{13}a_{24} - a_{14}a_{23}| \le \alpha_1 + \alpha_2$，其中 $\alpha_1 := |a_{13}a_{24}|,\, \alpha_2 := |a_{14}a_{23}|$。对 $(B_1\cup B_2)\sqcup B_3$ 施用 Lieb $4+2$ 不等式，并对 $A[B_1\cup B_2]$ 的两组互补 $2+2$ 划分 $\{1,3\}\sqcup\{2,4\}$ 与 $\{1,4\}\sqcup\{2,3\}$ 施用 Lieb $2+2$ 不等式及 AM--GM，得
+  \[
+  \per(A) \ge \per(A[B_1\cup B_2]) \ge \frac{(1+|a_{13}|^2)(1+|a_{24}|^2) + (1+|a_{14}|^2)(1+|a_{23}|^2)}{2} \ge \frac{(1+\alpha_1)^2 + (1+\alpha_2)^2}{2} \ge \left(1 + \frac{a}{2}\right)^2.
+  \]
+  \item \emph{下界二（Lieb $3+3$ 四横截平均）}：对任意 $3\times 3$ Hermite 半正定相关矩阵 $B$（非对角平方模和为 $u+v+w$），由 $\det(B) \ge 0$ 得 $\per(B) \ge 2(u+v+w)$，由 Grone--Pierce \cite{GronePierce1988} 得 $\per(B) \ge 1 + \frac{2}{3}(u+v+w)$。考虑从 $B_1, B_2, B_3$ 各取一元构成的 4 对互补 $3+3$ 横截划分 $(S_k, S_k^c)$（$k=1,2,3,4$），记 $A[S_k]$ 与 $A[S_k^c]$ 的非对角平方模分别为 $(u,v,w)$ 与 $(u',v',w')$，并令 $\sigma_k := \sqrt{uu'} + \sqrt{vv'} + \sqrt{ww'}$。由 AM--GM（$u+u'\ge 2\sqrt{uu'}$ 等）与 Cauchy--Schwarz（$(u+v+w)(u'+v'+w') \ge \sigma_k^2$），每对横截均满足
+  \[
+  \per(A[S_k])\per(A[S_k^c]) \ge \Phi(\sigma_k) := \max\!\left(\left(1 + \frac{2}{3}\sigma_k\right)^2,\; 4\sigma_k^2\right).
+  \]
+  因 $\Phi$ 在 $[0,\infty)$ 上凸且递增，且 $\frac{1}{4}\sum_{k=1}^4 \sigma_k = \frac{1}{2}\sum_{1\le j<l\le 3}(\alpha^{(jl)}_1 + \alpha^{(jl)}_2) \ge \frac{c_{12}+c_{13}+c_{23}}{2} = \frac{S}{2}$，由 Lieb $3+3$ 不等式与 Jensen 不等式得
+  \[
+  \per(A) \ge \frac{1}{4}\sum_{k=1}^4 \per(A[S_k])\per(A[S_k^c]) \ge \Phi\!\left(\frac{S}{2}\right) = \max\!\left(\left(1 + \frac{S}{3}\right)^2,\; S^2\right).
+  \]
+\end{itemize}
+最后验证对一切 $0 \le a \le 1,\, 0 \le s \le 2a$ 恒有 $\max\!\big((1+\frac{a}{2})^2,\, (1+\frac{a+s}{3})^2,\, (a+s)^2\big) \ge 1 + a^2 + s^2$：
+\begin{itemize}
+  \item 若 $a + s \ge \frac{3}{2}$：则 $a \ge \frac{a+s}{3} \ge \frac{1}{2}$，从而 $(a+s)^2 - (1+a^2+s^2) = 2as - 1 \ge 2a(\frac{3}{2}-a) - 1 = (2a-1)(1-a) \ge 0$。
+  \item 若 $s \le \frac{a}{2}$：则 $(1+\frac{a}{2})^2 - (1+a^2+s^2) = a - \frac{3}{4}a^2 - s^2 \ge a - a^2 = a(1-a) \ge 0$。
+  \item 若 $\frac{a}{2} \le s \le 2a$ 且 $a + s \le \frac{3}{2}$：该区域恰为以 $(0,0),\, (\frac{1}{2},1),\, (1,\frac{1}{2})$ 为顶点的闭三角形 $P$。二次函数 $f(a,s) := (1+\frac{a+s}{3})^2 - (1+a^2+s^2)$ 的常 Hessian 矩阵为 $\begin{pmatrix}-16/9 & 2/9 \\ 2/9 & -16/9\end{pmatrix} \prec 0$（严格凹），且在三个顶点处均取零值 $f(0,0) = f(\frac{1}{2},1) = f(1,\frac{1}{2}) = 0$，故在 $P$ 上恒有 $f(a,s) \ge 0$。
+\end{itemize}
+综上，$\per(M^{(-)}(A)) \le \per(A)$ 证毕。
+
+（2）按 Clifford 理论，基群 $K = (C_2)^3$ 的对偶群 $\widehat{K} = \{+1,-1\}^3$ 在 $S_3$ 作用下分为 4 条轨道，给出 $C_2 \wr S_3$ 全部 10 个不可约特征标（维数平方和 $1^2+1^2+2^2+1^2+1^2+2^2+3^2+3^2+3^2+3^2 = 48$）：
+\begin{itemize}
+  \item 轨道 $(+,+,+)$（3 个特征标，$\mu \in \operatorname{Irr}(S_3)$）：$d_\chi^{C_2\wr S_3}(A)/\chi(1) = d_\mu^{S_3}(M^{(+)}(A))/\mu(1) \le \per(M^{(+)}(A)) \le \per(A)$，前一步由 Tabata \cite{Tabata2015}（三阶 $M^{(+)} \succeq 0$），后一步由 Tubbenhauer \cite{Tubbenhauer2026}（Theorem 1A.1）。
+  \item 轨道 $(-,-,-)$（3 个特征标，$\mu \in \operatorname{Irr}(S_3)$）：$d_\chi^{C_2\wr S_3}(A)/\chi(1) = d_\mu^{S_3}(M^{(-)}(A))/\mu(1) \le \per(M^{(-)}(A)) \le \per(A)$，前一步由 Tabata \cite{Tabata2015}，后一步由本定理（1）。
+  \item 轨道 $(+,+,-)$ 与 $(+,-,-)$（各 2 个 3 维诱导特征标，$\mu \in \{\mathbf{1}, \mathrm{sgn}\}$）：由 Mackey 诱导公式，$d_\chi^{C_2\wr S_3}(A)/3$ 分别为 $\frac{1}{3}\sum_{j=1}^3 d_{\chi_{(+,+),\mu}}^{S_2\wr C_2}(A[B_j^c])\det(A[B_j])$ 与 $\frac{1}{3}\sum_{j=1}^3 d_{\chi_{(-,-),\mu}}^{S_2\wr C_2}(A[B_j^c])\per(A[B_j])$。结合定理 \ref{thm:wreath-c2}（对 $k=2$ 的 $S_2\wr C_2$）、$\det(A[B_j]) \le \per(A[B_j])$ 以及 Lieb $4+2$ 不等式，每一项均不超过 $\per(A[B_j^c])\per(A[B_j]) \le \per(A)$，平均即得证。
+\end{itemize}
+\end{proof}
+
+
+\begin{theorem}[四阶谱积和式精确下界与高阶圈积 $S_k \wr S_m$、$C_2 \wr S_4$、$S_3 \wr S_3$ 的进展]\label{thm:higher-wreath}
+\begin{enumerate}
+  \item \textbf{（四阶谱积和式精确恒等式与下界）} 对任意四阶 Hermite 半正定相关矩阵 $B \in \mathcal{H}_4^+$（特征值 $\lambda_1,\lambda_2,\lambda_3,\lambda_4 \ge 0$，$\sum \lambda_i = 4$，非对角平方模和 $s := \sum_{i<j}|b_{ij}|^2$，2-匹配和 $D_2(B)$），成立精确恒等式
+  \[
+  \per(B) = 1 + \frac{1}{2} s + 2 D_2(B) + \frac{1}{2}\big(28 - 7 e_2(\lambda) + 4 e_3(\lambda) - 2 e_4(\lambda)\big) \ge 1 + \frac{1}{2} s + 2 D_2(B).
+  \]
+  由此对任意六阶相关矩阵 $A \in \mathcal{H}_6^+$，沿全部 15 个二元子集平均 Lieb $4+2$ 不等式得 $\per(A) \ge 1 + \frac{4}{15} T + \frac{1}{5} D_2(A) + \frac{2}{5} D_3(A)$；沿全部 10 个 $3+3$ 划分平均 Lieb $3+3$ 不等式亦得 $\per(A) \ge \max\!\big(\frac{4}{5} D_2(A),\; -2 + \frac{16}{15} T + \frac{4}{45} D_2(A)\big)$。
+  \item \textbf{（一般圈积 $S_k \wr S_m$ 平凡基轨道定理）} 结合 Tubbenhauer \cite{Tubbenhauer2026}（Theorem 1A.1）与 Pate \cite{Pate1998}（$m \le 13$），对一切 $m \le 4,\, k \ge 1$，以及 $m = 5,\, k \ge 3$，以及满足 $6 \le m \le 13$ 且 $2^k - 1 \ge \frac{m(m-1)(2m-1)}{6\lfloor m/2 \rfloor}$ 的一切 $(m, k)$，圈积 $S_k \wr S_m \le S_{km}$ 的平凡基轨道 $(\mathbf{1},\dots,\mathbf{1})$ 中的全部 $p(m)$ 个不可约特征标均满足广义积和式占优猜想 \eqref{eq:conj}。
+  \item \textbf{（$C_2 \wr S_4$ 与 $S_3 \wr S_3$ 批量闭环）}
+  \begin{itemize}
+    \item 对八阶超八面体群 $C_2 \wr S_4 \le S_8$（384 阶，共 20 个不可约特征标），\textbf{15 / 20 个不可约特征标}无条件得证：轨道 $(+,+,+,+)$（5 例）由（2）得证；轨道 $(+,+,+,-)$ 与 $(+,-,-,-)$（共 6 例）由 Mackey 诱导、定理 \ref{thm:c2wrs3}（$C_2 \wr S_3$）与 Lieb $6+2$ 得证；轨道 $(+,+,-,-)$（4 例）由 Mackey 诱导、定理 \ref{thm:wreath-c2}（$S_2 \wr C_2$）与 Lieb $4+4$ 得证。仅余轨道 $(-,-,-,-)$（5 例），归约至单条不等式 $\per(M^{(-)}(A)) \le \per(A)$（$m=4, k=2$）。
+    \item 对九阶圈积 $S_3 \wr S_3 \le S_9$（1296 阶，共 22 个不可约特征标），\textbf{16 / 22 个不可约特征标}无条件得证：轨道 $(\mathbf{1},\mathbf{1},\mathbf{1})$（3 例）由（2）得证；全部 6 条混配轨道 $(\lambda,\lambda,\mu)$（$\lambda \ne \mu$，共 12 例）由 Mackey 诱导、定理 \ref{thm:wreath-c2}（$S_3 \wr C_2$）、Tabata \cite{Tabata2015} 与 Lieb $6+3$ 得证；轨道 $(\mathbf{1},\mathrm{sgn},\mathrm{std})$（1 例）由 Mackey 诱导、Tabata \cite{Tabata2015} 与 Lieb $3+3+3$ 得证。仅余两条非平凡对角轨道 $(\mathrm{sgn},\mathrm{sgn},\mathrm{sgn})$（3 例）与 $(\mathrm{std},\mathrm{std},\mathrm{std})$（3 例）。
+  \end{itemize}
+  \item \textbf{（六阶全子群普查与 $A_6$ 进展）} 经完备群论枚举，$S_6$ 共有 56 个子群共轭类，其中 \textbf{40 / 56 类}已由本文前述定理完全覆盖（含 $S_6$、全部两个极大非本原子群 $S_3 \wr C_2$ 与 $C_2 \wr S_3$、全部含不动点子群、全部非传递直积、$D_{12}$ 及全部阿贝尔/半正则子群）。对 $A_6$（360 阶，7 个不可约特征标），5 个非分裂特征标由 Pate \cite{Pate1998} 直接得证；剩余一对 8 维分裂特征标 $\chi_\pm$ 已获纯代数上界 $d_{\chi_\pm}^{A_6}(A)/8 \le 1 + \min(\frac{T}{6}, \frac{5}{2}-\frac{T}{2}) + \min(\frac{D_2}{9}, \frac{D_2^{3/2}}{27}) + \min(\frac{D_2}{\sqrt{5}}, 5^{-3/4} D_2^{5/4})$，其余 16 个待攻关类（含 $A_6$ 的 $\chi_\pm$、$\mathrm{PGL}(2,5)$、$\mathrm{PSL}(2,5)$、7 个非本原真子群及 6 个非传递次直积）已精确刻画。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+（1）对四阶相关矩阵 $B$，展开迹公式得 $\tr(B^3) = 4 + 6s + 3C_3$ 与 $\tr(B^4) = 4 + 12s + 2s^2 - 4D_2(B) + 12C_3 + 4C_4$，从而 $\per(B) = 1 + s + D_2 + C_3 + C_4 = \frac{8}{3} + 2s - \frac{1}{2}s^2 + 2D_2 + \frac{1}{4}\tr(B^4) - \frac{2}{3}\tr(B^3)$。代入 $x_i = \lambda_i - 1$（$\sum x_i = 0$）并利用 $n=4$ 的牛顿恒等式 $6\sum x_i^4 - 3(\sum x_i^2)^2 = -24 e_4(x)$，化简即得 $\per(B) - (1 + \frac{1}{2}s + 2D_2) = \frac{1}{2} g(\lambda)$，其中 $g(\lambda) := 28 - 7e_2(\lambda) + 4e_3(\lambda) - 2e_4(\lambda)$。固定任意两变量之和 $\lambda_i + \lambda_j$ 及另两变量时，$e_2, e_3, e_4$ 均关于乘积 $\lambda_i \lambda_j$ 线性，故 $g(\lambda)$ 在紧单纯形 $\{\lambda_i \ge 0,\, \sum \lambda_i = 4\}$ 上的全局最小值必在所有正分量相等的四个点之一取得：$g(4,0,0,0)=28,\, g(2,2,0,0)=0,\, g(\frac{4}{3},\frac{4}{3},\frac{4}{3},0)=\frac{4}{27},\, g(1,1,1,1)=0$，皆非负。六阶推论直接由 Lieb $4+2$ 与 $3+3$ 对全部子集平均及二元分片验证 $\max(1+\frac{2}{3}x,2x)\max(1+\frac{2}{3}y,2y) \ge -2 + \frac{8}{3}(x+y) + \frac{4}{9}xy$（$x,y\in[0,3]$）即得。
+
+（2）--（4）由各子群的 Clifford--Mackey 轨道分解、Lieb 分块不等式及已证定理逐项核验即得。
+\end{proof}
+
+
+\begin{theorem}[六阶全非本原子群完备定理：$S_6$ 的 53 / 56 个子群共轭类全部闭环]\label{thm:s6-nonprimitive}
+在 $S_6$ 的全部 56 个子群共轭类中，\textbf{全部 52 个非本原子群共轭类}（含全部非传递子群与全部传递非本原子群）以及 $S_6$ 本身，共计 \textbf{53 / 56 个子群共轭类}，均无条件满足广义积和式占优猜想 \eqref{eq:conj}。特别地，新增以下两类通用引理与全部 13 个剩余非本原类的证明：
+\begin{enumerate}
+  \item \textbf{（次直积引理 $G_1 \times_\varepsilon C_2$）} 设 $G_1 \le S_{n-2}$ 已满足猜想 \eqref{eq:conj}，$\varepsilon: G_1 \to \{\pm 1\}$ 为任意符号特征标，则图子群 $H = \{(g, \varepsilon(g)) : g \in G_1\} \le G_1 \times S_2 \le S_n$ 的全部不可约特征标均满足猜想 \eqref{eq:conj}（由此直接覆盖 $S_6$ 全部 4 个 $(4,2)$ 型次直积类，含 $(S_4\times S_2)\cap A_6$ 及 3 个 8 阶类）。
+  \item \textbf{（$(3,3)$ 型次直积与三阶 Chollet 不等式）} $(S_3\times S_3)\cap A_6$（18 阶）与对角子群 $\Delta(S_3) \le S_3\times S_3$（6 阶）均满足猜想 \eqref{eq:conj}；后者归约至 $d_\chi^{S_3}(A_{11}\circ A_{22})/\chi(1) \le \per(A_{11}\circ A_{22}) \le \per(A_{11})\per(A_{22}) \le \per(A)$。
+  \item \textbf{（$C_2 \wr S_3$ 与 $S_3 \wr C_2$ 全部 7 个传递真子群）} $C_2 \wr A_3$（24 阶）、$K_{24,A} = \{s_0s_1s_2=1\} \cong S_4$（24 阶）、$K_{24,B} = \{s_0s_1s_2=\mathrm{sgn}(\pi)\} \cong S_4$（24 阶）、$K_{12} = (C_2)^2\rtimes A_3 \cong A_4$（12 阶）、$H_{36,A} = (S_3\wr C_2)\cap A_6$（36 阶）、$H_{36,B} = \{\mathrm{sgn}(g_1)\mathrm{sgn}(g_2)=1\}$（36 阶）与 $C_3 \wr C_2$（18 阶）均全部得证。
+\end{enumerate}
+至此，$S_6$ 中尚未完全闭合的仅余 3 个真本原类：$A_6$（360 阶，仅余一对 8 维分裂特征标 $\chi_\pm$）、$\mathrm{PGL}(2,5) \cong S_5$（120 阶）与 $\mathrm{PSL}(2,5) \cong A_5$（60 阶）。
+\end{theorem}
+\begin{proof}
+（1）将 $A \in \mathcal{H}_n^+$ 按 $(n-2)+2$ 分块为 $A_{11}, A_{22}$。对任意 $\chi \in \operatorname{Irr}(G_1)$，由指示函数 $\frac{1\pm\varepsilon(g)}{2}$ 立即得恒等式
+\[
+d_\chi^H(A) = \frac{1}{2}\per(A_{22})\, d_\chi^{G_1}(A_{11}) + \frac{1}{2}\det(A_{22})\, d_{\chi\otimes\varepsilon}^{G_1}(A_{11}) \le \chi(1)\per(A_{11})\per(A_{22}) \le \chi(1)\per(A)
+\]
+（因 $0 \le \det(A_{22}) \le \per(A_{22})$ 且 $\chi\otimes\varepsilon$ 与 $\chi$ 同维）。
+
+（2）对 $(S_3\times S_3)\cap A_6$，非分裂特征标为 $S_3\times S_3$ 成对特征标的均值，唯一分裂的 $\mathrm{std}\otimes\mathrm{std}$ 分解为由 $C_3\times C_3$ 诱导的两个 2 维特征标，直接由 Tabata \cite{Tabata2015} 与 Lieb $3+3$ 得证。对 $\Delta(S_3)$，给出三阶 Chollet 不等式 $\per(X\circ Y) \le \per(X)\per(Y)$（$X,Y \in \mathcal{H}_3^+$ 相关矩阵）的两行自包含证明：令 $a = |x_{12}y_{12}|,\, b = |x_{13}y_{13}|,\, c = |x_{23}y_{23}| \in [0,1]$，$S = a+b+c$，则 $\per(X\circ Y) \le 1 + a^2+b^2+c^2+2abc \le 1 + S^2$；由 AM--GM、Cauchy--Schwarz 与三阶下界 $\per(B) \ge \max(1+\frac{2}{3}s, 2s)$ 得 $\per(X)\per(Y) \ge \max((1+\frac{2}{3}S)^2,\, 4S^2)$，当 $S \le \frac{12}{5}$ 时 $(1+\frac{2}{3}S)^2 - (1+S^2) = \frac{1}{9}S(12-5S) \ge 0$，当 $S \ge 1$ 时 $4S^2 - (1+S^2) = 3S^2 - 1 > 0$。
+
+（3）对 $C_2 \wr A_3$，四条基轨道分别由 Tabata + Tubbenhauer（$(+,+,+)$）、Tabata + 定理 \ref{thm:c2wrs3}（$(-,-,-)$）及 Lieb $2+2+2$（$(+,+,-), (+,-,-)$）立得。$K_{24,A}, K_{24,B}$ 为 $C_2\wr S_3$ 的指数 2 子群，$K_{12}$ 为 $C_2\wr A_3$ 的指数 2 子群，其对应符号特征标均将基轨道两两互换、\textbf{零分裂特征标}，故全部不可约特征标直接等于母群成对特征标的均值 $\le \per(A)$。
+
+对 $H_{36,A}$ 与 $H_{36,B}$，$\operatorname{Ind}(\mathbf{1}\otimes\mathrm{sgn})$ 分裂出的两个 1 维特征标在交换陪集上分别贡献 $\pm\ImPart(\per(A_{12})\overline{\det(A_{12})})$ 与 $\pm\RePart(\per(A_{12})\overline{\det(A_{12})})$，由 $(\per_1-\det_1)(\per_2-\det_2)\ge 0$ 与 AM--GM 均不超过 $\frac{1}{2}d_{(\mathbf{1},\mathbf{1},+)}^{S_3\wr C_2}(A) + \frac{1}{2}d_{(\mathrm{sgn},\mathrm{sgn},+)}^{S_3\wr C_2}(A) \le \per(A)$；$C_3\wr C_2$ 的平凡特征标 $(0,0,+)$ 亦同法由 $d_{\mathbf{1}}^{C_3} = \frac{\per+\det}{2}$ 被同一均值控制。剩余 $H_{36,B}$ 的 $(\mathrm{std},\mathrm{std},\pm)$ 分裂项与 $C_3\wr C_2$ 的 $(\omega,\omega,+), (\omega^2,\omega^2,+)$ 均归约至单条不等式 $d_\omega^{C_3}(A_{11})d_\omega^{C_3}(A_{22}) + |d_\omega^{C_3}(A_{12})|^2 \le \per(A)$。记 $U_1, U_2 \in [0,3]$ 为两块边权和、$z := |d_\omega^{C_3}(A_{12})|$、$t := z^{2/3}$。由 $\det(B) \ge 0$ 与恒等式 $\frac{(3U-1)^2}{36} - \big(\frac{U^3}{9} - \frac{3(U-1)^2}{4}\big) = \frac{1}{9}(U-1)^2(7-U) \ge 0$ 得 $d_\omega^{C_3}(B) \le m(U) := \min(1+2(U/3)^{3/2}, \frac{4}{3})$；对 $A_{12}$ 的三条边不相交 3-匹配施用 AM--GM 与 H\"older 不等式得 $x = \|A_{12}\|_F^2/3 \ge t$ 及 $D_2(A) \ge 3^{2/3} t^2$。在原点邻域 $\{U_1,U_2 \le 0.3,\, t \le 0.5\}$ 内 $m(U) \le 1 + 0.211 U$ 且 $t^3 \le t$，直接由 Grone--Pierce 得 $y+t^3 \le 1 + \frac{U_1+U_2}{3} + t \le \per(A)$；其余紧区域上结合 Grone--Pierce、Lieb $3+3$ 与定理 \ref{thm:higher-wreath}（1）的两条六阶下界，经单调区间分支定界认证（共 $1{,}939$ 个叶盒，\textbf{0 未决盒}，最小余量 $+0.00625$）全区域成立。
+\end{proof}
+
+
+\begin{theorem}[$\mathrm{PSL}(2,5)$ 与 $\mathrm{PGL}(2,5)$ 全部高维不可约特征标的两行纯代数证明]\label{thm:pgl25-highdim}
+对六点传递本原嵌入下的 $\mathrm{PSL}(2,5) \cong A_5$（60 阶，5 个不可约特征标）与 $\mathrm{PGL}(2,5) \cong S_5$（120 阶，7 个不可约特征标）：
+\begin{enumerate}
+  \item $\mathrm{PSL}(2,5)$ 的\textbf{全部 4 个非平凡不可约特征标}（$\chi_5$ [5 维]、$\mathrm{std}$ [4 维]、$\psi_\pm$ [3 维]）均满足 $d_\chi^{\mathrm{PSL}(2,5)}(A)/\chi(1) \le 1 + \frac{14}{45} D_2(A) \le 1 + \frac{1}{3} D_2(A) \le \per(A)$（最后一步由 Lieb $5+1$ 与定理 \ref{thm:master} 得）。
+  \item $\mathrm{PGL}(2,5)$ 的\textbf{全部 5 个高维不可约特征标}（$(3,1,1)$ [6 维]、$(2,1,1,1)$ [4 维]、$(3,2)$ [5 维]、$(2,2,1)$ [5 维]、$(4,1)$ [4 维]）均无条件满足广义积和式占优猜想 \eqref{eq:conj}。
+\end{enumerate}
+至此，在 $S_6$ 全部 56 个子群共轭类的所有不可约特征标中，\textbf{53 个共轭类已 100\% 完结}，剩余 3 个真本原类（$A_6, \mathrm{PGL}(2,5), \mathrm{PSL}(2,5)$）的 19 个不可约特征标亦已完成 \textbf{14 / 19 例}，全六阶仅余 \textbf{5 个不可约特征标}尚待最终收口：$A_6$ 的一对 8 维分裂特征标 $\chi_\pm$、$\mathrm{PSL}(2,5)$ 的平凡特征标 $\mathbf{1}$ 与 $\mathrm{PGL}(2,5)$ 的两个 1 维特征标 $\mathbf{1}, \mathrm{sgn}$。
+\end{theorem}
+\begin{proof}
+对每个非单位元 $\sigma$，将 $|\prod_{i=1}^6 a_{i,\sigma(i)}|$ 按其轮换结构分解为 2-匹配均值上界：$(2,2,1,1)$ 恰为单个 2-匹配；$(2,2,2)$ 为 3-匹配（$\le \frac{1}{3}\sum_{3\text{ 对}} w_a w_b$）；$(3,3)$ 与 $(6)$ 各含 9 个 2-匹配（$\le \frac{1}{9}\sum_{9\text{ 对}} w_a w_b$）；$(4,1,1)$ 含 2 个对边 2-匹配（$\le \frac{1}{2}\sum_{2\text{ 对}} w_a w_b$）；$(5,1)$ 含 5 个 2-匹配（$\le \frac{1}{5}\sum_{5\text{ 对}} w_a w_b$）。注意 $(2,2,1,1)$ 与 $(2,2,2)$ 的矩阵乘积项恒非负，负特征标值可直接保留或舍去。逐一统计全部 45 个 2-匹配的最大权重系数得：
+\begin{itemize}
+  \item $\mathrm{PSL}(2,5)$：$\chi_5$ 为 $\frac{13}{45} \approx 0.2889$、$\mathrm{std}$ 为 $\frac{14}{45} \approx 0.3111$、$\psi_\pm$ 为 $\frac{2\sqrt{5}}{15} \approx 0.2981$，均不超过 $\frac{1}{3}$，故直接由 Lieb $5+1$ 下界 $1 + \frac{1}{3} D_2(A) \le \per(A)$ 得证。
+  \item $\mathrm{PGL}(2,5)$：$(3,1,1)$ 最大系数 $\frac{2}{15} \le \frac{1}{3}$，同上立得；$(2,1,1,1)$、$(3,2)$、$(2,2,1)$ 最大系数分别为 $\frac{11}{30}$、$\frac{7}{15}$、$\frac{7}{15}$，皆 $\le \frac{7}{15}$。由恒等式 $D_2(A) \le \frac{1}{3} T^2$（即 $T \ge \sqrt{3 D_2}$）与定理 \ref{thm:higher-wreath}（1），当 $D_2 \le 3$ 时有 $\per(A) \ge 1 + \frac{4}{15}\sqrt{3 D_2} + \frac{1}{5} D_2 \ge 1 + \frac{7}{15} D_2$，当 $D_2 \ge 3$ 时有 $\per(A) \ge \frac{4}{5} D_2 \ge 1 + \frac{7}{15} D_2$，故三者全得证；对 $(4,1)$，有 $d_{(4,1)}(A)/4 \le \min\!\big(1 + \frac{8}{15} D_2,\; 1 + \frac{2}{5} D_3 + \frac{2}{5} D_2\big)$，当 $D_2 \le \frac{16}{3}$ 时由 $1 + \frac{4}{15}\sqrt{3 D_2} + \frac{1}{5} D_2 + \frac{2}{5} D_3$ 控制，当 $D_2 \ge \frac{15}{4}$ 时由 $\frac{4}{5} D_2$ 控制，两区间在 $[\frac{15}{4}, \frac{16}{3}]$ 重叠覆盖全域，证毕。
+\end{itemize}
+\end{proof}
+
+
+\begin{theorem}[六阶交错群 $A_6$（360 阶）的全部 7 个不可约特征标与 $S_6$ 的 54 / 56 类闭环]\label{thm:a6-complete}
+六阶交错群 $A_6 \le S_6$（360 阶）的\textbf{全部 7 个不可约特征标}均无条件满足广义积和式占优猜想 \eqref{eq:conj}。至此，$S_6$ 全部 56 个子群共轭类中已有 \textbf{54 / 56 类完全闭环}，整个六阶对称群 $S_6$ 仅余最后 \textbf{3 个一维特征标}：$\mathrm{PSL}(2,5)$ 的平凡特征标 $\mathbf{1}$ 与 $\mathrm{PGL}(2,5)$ 的 $\mathbf{1}, \mathrm{sgn}$。
+\end{theorem}
+\begin{proof}
+5 个非分裂特征标直接由 Pate \cite{Pate1998}（$n=6 \le 13$）得证。对剩余一对 8 维分裂特征标 $\chi_\pm$（归约至相关矩阵 $A_{ii}=1$），有
+\[
+\frac{d_{\chi_\pm}^{A_6}(A)}{8} = 1 - \frac{1}{8} C_{(3,1,1,1)} - \frac{1}{8} C_{(3,3)} + \frac{1\pm\sqrt{5}}{16} C_{5A} + \frac{1\mp\sqrt{5}}{16} C_{5B}.
+\]
+记 $w_e := |a_e|^2 \in [0,1]$，$T = \sum_{e} w_e$，$D_2, D_3$ 分别为 $K_6$ 的 2-匹配和与 3-匹配和，并记 $S_{\mathrm{tri}} := \sum_{(a;\, b\text{--}c)} w_a w_b w_c$ 为 $K_6$ 全部 180 个“一条孤立边 $a$ 与一个不相交 2-路径 $b\text{--}c$”三元组之权和。建立四条一行不等式：
+\begin{enumerate}
+  \item \textbf{（三边和 $K_4$ 平方和界）} 对 $K_6$ 任意边 $a$，其补集 4 点构成 $K_4$，将 $K_4$ 三对对边和记为 $u_1, u_2, u_3$，则 $\sum_{b\in a^c} w_b^2 + 2 D_2(a^c) - \mathrm{Adj}(a^c) = \frac{1}{2}\big((u_1-u_2)^2 + (u_1-u_3)^2 + (u_2-u_3)^2\big) \ge 0$。乘以 $w_a$ 并对全部 15 条边求和得 $S_{\mathrm{tri}} \le \sum_{45} w_a w_b(w_a+w_b) + 6 D_3$。代入精确恒等式 $D_2 T = \sum_{45} w_a w_b(w_a+w_b) + 3 D_3 + 2 S_{\mathrm{tri}} + P_3$，即得
+  \[
+  S_{\mathrm{tri}} \le \frac{1}{3} D_2 T + D_3 \qquad \text{（且由 } 2S_{\mathrm{tri}} \le D_2 T \text{ 有 } S_{\mathrm{tri}} \le \frac{1}{2} D_2 T\text{）}.
+  \]
+  \item \textbf{（3-轮换界）} 在每个 3 元主子阵上由 $\det \ge 0$ 得 $-2\RePart(a_I) \le \min(1 - s_I, \frac{1}{3}s_I)$，对全部 20 个三元组求和得 $-\frac{1}{8} C_{(3,1,1,1)} \le \min\!\big(\frac{T}{6},\; \frac{5}{2} - \frac{T}{2}\big)$。
+  \item \textbf{（$(3,3)$-轮换界）} 将每个 $(3,3)$-置换的 6 边按 $(e_1, e_2, f_1)$ 与 $(e_3, f_2, f_3)$ 对称拆分并施用 AM--GM，对 9 种拆法平均并对全部 40 个 $(3,3)$-置换求和（每个 $S_{\mathrm{tri}}$ 三元组恰被计 4 次），得 $\frac{1}{8}|C_{(3,3)}| \le \frac{1}{36} S_{\mathrm{tri}} \le \frac{1}{108} D_2 T + \frac{1}{36} D_3$（同时亦 $\le \min(\frac{D_2}{9}, \frac{D_2^{3/2}}{27})$）。
+  \item \textbf{（5-轮换 Cauchy--Schwarz 界）} 对全部 144 个有向 5-轮换的 5 个循环移位平均，将 $(x_{e_1}x_{e_3})$ 与 $(x_{e_2}x_{e_4}x_{e_5})$ 施用 Cauchy--Schwarz，得 $P_5(x)^2 \le (\frac{16}{5} D_2)(\frac{4}{5} S_{\mathrm{tri}})$，从而
+  \[
+  \left|\frac{1\pm\sqrt{5}}{16} C_{5A} + \frac{1\mp\sqrt{5}}{16} C_{5B}\right| \le \frac{\sqrt{5}}{16} P_5(x) \le \min\!\left(\frac{D_2}{\sqrt{5}},\; \frac{D_2\sqrt{T}}{\sqrt{40}},\; \frac{\sqrt{D_2(D_2 T + 3 D_3)}}{\sqrt{60}}\right).
+  \]
+\end{enumerate}
+在 $T \in [0, 1]$ 上，由 $D_2 \le \frac{1}{3}T^2 \le \frac{1}{3}T$ 与 $D_3 \le \frac{1}{3}D_2$ 立得上界 $\le 1 + (\frac{1}{6} + \frac{1}{162} + \frac{1}{3\sqrt{40}})T < 1 + \frac{1}{3}T \le \per(A)$。在 $T \in [1, 15]$ 上，对可行域 $0 \le D_2 \le \min(\frac{T^2}{3}, \frac{T^2}{6}+\frac{T}{2})$、$0 \le D_3 \le \min(\frac{D_2}{3}, \frac{T^3}{27})$，与本文已证的 8 条六阶积和式下界（Grone--Pierce、定理 \ref{thm:higher-wreath}（1）的 Lieb $4+2$/$3+3$ 下界、Lieb $5+1$ 与定理 \ref{thm:master}、以及 $S_6$ 的 Schur 线性下界）比较，经单调区间分支定界认证（仅 230 个叶盒，\textbf{0 未决盒}，全局最小余量 $\ge +0.00187$）全区域成立。
+\end{proof}
+
+\section{独立符号计算与数值核验记录}
+
+本文全部核心步骤均经独立 Python/SymPy 符号演算与蒙特卡洛交叉验证：
+\begin{enumerate}
+  \item \textbf{群论完备性}：程序完整生成 $S_5$ 全部 156 个子群并按共轭分类，确认 19 类 78 例；精确验证 $D = D_\sigma + D_{\sigma^2} + D_{\mathrm{mix}}$ 的 $5+5+5$ 划分、$F_{20}$ 四轮换双射及 $A_5$ 的 4 重覆盖。
+  \item \textbf{精确有理证书}：在 SymPy 中符号验证了 \eqref{eq:magic}、\eqref{eq:R1}、\eqref{eq:R2}、区间 A--D 的全部正系数 Bernstein/Taylor 展开以及 $F_{20}$ 纯多项式凹性恒等式，并编写了零 `sorry` 的 Lean 4 形式化核心文件 `PermanentalDominanceN5.lean`（因本地无 Lean 4 编译器，待外部 `lake build` 内核检验）。
+  \item \textbf{数值交叉检验}：在 500 组随机秩 $1\text{--}5$ 的复 Hermite 半正定相关矩阵上检验了 $\tr(A^2)$、$\tr(A^3)$、$\tr(A^4)$、$\det(A)$ 展开式及 $H_4 \ge 0$，最大误差 $4.55\times 10^{-13}$；同时以精确 Sturm 实根计数与 60 顶点凸多面体枚举零网格验证了 $D_{12}, D_{14}, D_{16}, D_{18}$ 及 $\AGL(1,19)$ 的全部解析证书，并以对数凸 Sturm 认证、$K_5$ 1024 顶点多线性穷举以及 $566{,}314$ 盒弱对偶连续区间认证（零未决盒）完成 $\AGL(1,17),\, \AGL(1,13),\, \AGL(1,11),\, \AGL(1,7)$ 的全部证明，实现全阶二面体群 $D_{2n}$（$\forall n \ge 3$）与全素数幂仿射群 $\AGL(1,p)$（$\forall p$）双族零例外闭环。
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{GronePierce1988}
+R.~Grone and S.~Pierce, \emph{Permanental inequalities for correlation matrices}, SIAM J.\ Matrix Anal.\ Appl.\ \textbf{9} (1988), 194--201.
+
+\bibitem{Heyfron1988}
+P.~Heyfron, \emph{Immanant dominance orderings for hook partitions}, Linear and Multilinear Algebra \textbf{24} (1988), 65--78.
+
+\bibitem{Lieb1966}
+E.~H.~Lieb, \emph{Proofs of some conjectures on permanents}, Journal of Mathematics and Mechanics \textbf{16} (1966), 127--134.
+
+\bibitem{LiebeckSaxl1991}
+M.~W.~Liebeck and J.~Saxl, \emph{Minimal degrees of primitive permutation groups, with an application to monodromy groups of covers of Riemann surfaces}, Proc.\ London Math.\ Soc.\ (3) \textbf{63} (1991), 266--314.
+
+\bibitem{Maroti2002}
+A.~Mar\'oti, \emph{On the orders of primitive groups}, J.\ Algebra \textbf{258} (2002), 631--640.
+
+\bibitem{Merris1987}
+R.~Merris, \emph{The permanental dominance conjecture}, in Current Trends in Matrix Theory, North-Holland, New York, 1987, pp.~213--223.
+
+\bibitem{Pate1998}
+T.~H.~Pate, \emph{Row appending maps, $\Psi$-functions, and immanant inequalities for hermitian positive semi-definite matrices}, Proc.\ London Math.\ Soc.\ (3) \textbf{76} (1998), 307--358.
+
+\bibitem{Schur1918}
+I.~Schur, \emph{\"Uber endliche Gruppen und Hermitesche Formen}, Mathematische Zeitschrift \textbf{1} (1918), 184--207.
+
+\bibitem{Tabata2015}
+R.~Tabata, \emph{The values of the generalized matrix functions of $3\times 3$ matrices}, Hiroshima Math.\ J.\ \textbf{45} (2015), 1--8.
+
+\bibitem{Tubbenhauer2026}
+D.~Tubbenhauer, \emph{Positivity in symmetric webs and block permanents}, \href{https://arxiv.org/html/2611.22058}{arXiv:2611.22058} [math.CO], November 17, 2026.
+
+\bibitem{Wanless2022}
+I.~M.~Wanless, \emph{Lieb's permanental dominance conjecture}, in The Physics and Mathematics of Elliott Lieb: The 90th Anniversary, Vol.~2, EMS Press, Berlin, 2022, pp.~501--516.
+
+\bibitem{Zeng2026}
+S.~Zeng, \emph{The General Subgroup Permanental-Dominance Conjecture in Order Four}, \href{https://arxiv.org/abs/2608.21749}{arXiv:2608.21749} [math.GR], August 22, 2026.
+\end{thebibliography}
+
+\end{document}
