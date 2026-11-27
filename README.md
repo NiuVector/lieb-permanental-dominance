@@ -92,6 +92,17 @@ $$
 
 [PermanentalDominanceN5.lean](drafts/PermanentalDominanceN5.lean) 原样收录最新云盘原稿。第 12 节新增五条 AGL 局部引理，涉及 `p = 11, 13, 17` 的有理数界和 `p = 7` 所用的三点块不等式。将第 12 节单独提取后，五条引理均通过 Lean 4.19.0 检查。整份原稿的早期段落仍有编译错误，原稿独立于默认构建与项目公理审计。
 
+## AGL(1,8) 与 AGL(1,9) 区间计算
+
+[验证程序](verification/verify_agl8_agl9.cpp) 原样保留提交的 C++ 源码。可用以下命令复现程序输出。
+
+```sh
+g++ -std=c++17 -O2 -frounding-math -ffp-contract=off -fno-builtin-pow verification/verify_agl8_agl9.cpp -o /tmp/verify-agl8-agl9
+/tmp/verify-agl8-agl9
+```
+
+一次运行中，两组的 `unresolved` 均为 0，报告的 `max_UB` 分别为 0.989289 与 0.989993。这段计算独立于 Lean 项目。其结论还依赖所用矩阵归约、初始区间的覆盖与浮点上界的有效性，尤其是 `pow` 的误差假设。
+
 ## 复现
 
 项目固定 Mathlib 提交 `c44e0c8ee63ca166450922a373c7409c5d26b00b`。在项目目录中运行以下命令。
